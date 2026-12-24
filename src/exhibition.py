@@ -1,0 +1,52 @@
+"""Opt-in playback of the first reviewed offline keyboard Exhibition."""
+from .automation import validate_action
+
+
+def wait(state, template=None, seconds=10):
+    req = dict(op="wait", expect=state, timeout_s=seconds)
+    if template:
+        req["template"] = template
+    return req
+
+
+def press(state, template, button, destination, delay):
+    req = dict(op="input", before=state, template=template, buttons=[button],
+               expect=destination, hold_ms=120, delay_ms=delay, timeout_s=10)
+    validate_action(req, nested=True)
+    return req
+
+
+def plan(cfg, folder):
+    menu = [press(*step) for step in cfg["route"]]
+    if not menu or menu[0]["template"] != "play-pad-prompts":
+        raise ValueError("Missing initial offline menu check")
+    for step in menu:
+        if step["buttons"][0] not in {"A", "LEFT", "RIGHT"}:
+            raise ValueError("Unreviewed menu button")
+    # Wait for a name card AND one out. A walk, substitution or missed
+    # identification requires review. Never send a blind pause or a swing.
+    play = [wait("loading", "nemesis-moose-load"),
+            wait("batting", ["yatter-left", "yatter-right"], 60),
+            wait("batting", "jock-up-next", 60),
+            wait("batting", "nemesis-one-out", 20),
+            press("batting", "nemesis-one-out", "BACK", "pause", 700),
+            wait("pause", "resume-offline", 5)]
+    labels = {"ea-ready", "blocked-online"}
+    for step in menu + play:
+        validate_action(step, nested=True)
+        label = step["template"]
+        labels.update(label if isinstance(label, list) else [label])
+    for label in sorted(labels):
+        path = folder / (label + ".json")
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Missing private smoke template " + label)
+    return menu, play
+
+
+def steps(menu, play):
+    """The driver sends each result back before another request is generated."""
+    first = yield wait("main_menu", seconds=60)
+    if first["after"]["template"] == "play-offline":
+        menu = menu[1:]  # Already using keyboard prompts.
+    for step in menu + play:
+        yield step

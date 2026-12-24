@@ -176,7 +176,9 @@ class GameWindowTests(unittest.TestCase):
         self.window.capture(path)
         self.assertEqual(path.read_bytes(), self.png)
         self.assertEqual(path.stat().st_mode & 0o777, 0o600)
-        self.run_command.assert_any_call("import", "-silent", "-window", "0x100", "png:-", timeout=6)
+        self.run_command.assert_any_call("import", "-silent", "-window", "0x100",
+                                         "-depth", "8", "-define", "png:compression-level=1",
+                                         "png24:-", timeout=6)
         with self.assertRaises(FileExistsError):
             self.window.capture(path)
         path.unlink()

@@ -51,6 +51,13 @@ class VisionTest(unittest.TestCase):
         self.assertEqual(result["state"], "unknown")
         self.assertEqual(result["reason"], "ambiguous")
 
+    def test_blocking_indicator_overrides_even_a_closer_menu_match(self):
+        self.vision.learn(self.white, "main_menu", self.left, "play")
+        self.vision.learn(self.fixture("near", "#f7f7f7"), "dialog", self.left, "blocked-online")
+        result = self.vision.classify(self.white)
+        self.assertEqual(result["state"], "dialog")
+        self.assertEqual(result["template"], "blocked-online")
+
     def test_bad_inputs(self):
         path = self.vision.learn(self.white, "pause", self.left, "safe")
         with self.assertRaises(FileExistsError):

@@ -58,12 +58,27 @@ class Keyboard:
         self.release()
 
 
-def _evdev():
+def _evdev(*, output=False):
     try:
         import evdev
-    except ImportError as exc:
-        raise RuntimeError("Gamepad support requires python-evdev") from exc
+    except ModuleNotFoundError as exc:
+        if exc.name != "evdev":
+            raise
+        if not output:
+            raise RuntimeError("Gamepad recording requires python-evdev") from exc
+        from . import native_pad
+        native_pad.library()
+        return native_pad
     return evdev
+
+
+def pad_backend():
+    """Check output support without opening uinput."""
+    try:
+        backend = _evdev(output=True)
+        return "python-evdev" if backend.__name__ == "evdev" else "libevdev.so.2"
+    except (ImportError, AttributeError, OSError):
+        return None
 
 
 def _limits(axis):
@@ -74,7 +89,7 @@ def _limits(axis):
 
 class Gamepad:
     def __init__(self):
-        evdev = _evdev()
+        evdev = _evdev(output=True)
         self.codes = c = evdev.ecodes
         absolute = [(getattr(c, code), evdev.AbsInfo(0, *_limits(axis), 0, 0, 0))
                     for axis, code in _ABS.items()]

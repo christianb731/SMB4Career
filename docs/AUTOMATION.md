@@ -1,16 +1,22 @@
 # Automation handoff · 24 December 2026
 
-**Prototype. No live acceptance yet.** The prior manual session E08 ended. No verified navigation, input, PA or pause capture. Resume here before player-lock research. Never run the old desktop recorder alongside this host.
+**E15 reached pause after the first out in a live, agent-directed Exhibition.** See [evidence and limits](EXHIBITION_ACCEPTANCE.md). E16 reproduced autonomous navigation and needed an agent recovery after a batting recognition timeout. The revised replay needs independent live validation. Never run the old desktop recorder alongside this host.
 
 ## Operator next session
 
 From a normal KDE desktop terminal in the project folder with SMB4 closed, Steam offline, clean launch options and no other tester, run the following command when the agent is ready.
 
 ```sh
-python3 -m src.bridge host --launch
+python3 -m src.bridge host --launch --smoke
 ```
 
 Answer the checks truthfully. Leave the terminal open and allow the game to keep focus. Tell Codex the host is ready or send the error. No manual screenshots needed initially. Stop with Ctrl+C in that terminal or `python3 -m src.bridge stop` from the project root. Verify the game exits normally if the helper stops. The guard has a 90-minute limit. If a backup changed, follow [preflight](PREFLIGHT.md) before retrying. Do not weaken sandbox permissions.
+
+## Replay scope
+
+The opt-in smoke command starts the guarded keyboard host, waits for READY, rechecks it, and follows [the E15 route](../experiments/automation/exhibition.json). A private template set matching the installed executable is required. Use the same English UI and aspect ratio. The expected start is Nemesis at Moose with the captured split Ego and a random stadium. The route selects Sakura Hills, Day/Fair, three innings and DH on. It checks for either reviewed Yatter batting layout, the second batter card and one out, then requests pause, verifies a second pause frame and waits for review. It sends no swings. A walk, a different fixture, unexpected prompts, focus loss or missed visual evidence can stop the route. Never resubmit a failed route blindly. Keep the host open for review. Emergency stop remains available throughout.
+
+For stepwise discovery use `python3 -m src.bridge host --launch`. Add `--ready` to advance only the calibrated startup prompt. During automatic steps inspect actions.jsonl and host_health.jsonl directly. Wait until the route stops before sending normal commands. A matching ONLINE indicator is a blocking dialog, including when the underlying menu also matches. Verify Steam Offline Mode before launch. If an online indicator appears, stop navigation and exit normally. On this machine the display and controller device are accessible only to the desktop host. No additional desktop permissions are needed for keyboard mode.
 
 ## Orchestrator
 
@@ -18,6 +24,6 @@ Answer the checks truthfully. Leave the terminal open and allow the game to keep
 2. Check `python3 -m src.bridge status` then `python3 -m src.bridge capture`. If startup is still in progress, read the private session actions.jsonl first. No implicit retries. Use activate only for a verified game window. If necessary check [window conditions](GAME_WINDOW.md). Steam screenshots remain a separate fallback via src.steam_captures.
 3. Have Terra review unfamiliar private sessions/SESSION/frames/NNNNNN.png. No accepting notices or entering online modes. Calibrate reviewed states using `python3 -m src.routes learn SESSION NNNNNN.png STATE LABEL '[[0,0,1,1]]'` with distinctive normalized regions replacing the whole-frame example. Test held-out frames with `python3 -m src.routes inspect SESSION NNNNNN.png`. See [screen calibration](GAME_VISION.md). There are no shipped real templates.
 4. Only after confirming the actual screen and button, use a single reviewed command such as `python3 -m src.bridge send '{"op":"input","before":"title","buttons":["A"],"hold_ms":100,"delay_ms":500}'`. Verify both frames. Dispatch, game receipt, response and state recognition are separate. Stop on ambiguity. Use `python3 -m src.routes draft SESSION ACTION_ID ...` to generate a candidate route from reviewed inputs. Review and save private JSON, then use `python3 -m src.bridge run FILE`. An experiment request has op experiment, id B01, unique match and segment labels and a steps list. Each input step requires before and expect. Use wait with expect and timeout_s. Never assume a changed label proves a completed PA.
-5. Run the [B01 session card](../experiments/BASELINE.md), verify final ruling and next batter, pause and capture. Check results, request close only when appropriate, confirm exit then finish. Review with `python3 -m src.bridge_report SESSION`. Preserve failures in the ledger. A complete live end-to-end test remains outstanding.
+5. Run the [B01 session card](../experiments/BASELINE.md), verify final ruling and next batter, pause and capture. Check results, request close only when appropriate, confirm exit then finish. Review with `python3 -m src.bridge_report SESSION`. Preserve failures in the ledger. Use `python3 -m src.smoke_review SESSION` for the separate visual smoke review. Verify the first out and the next batter independently. The B01 event coverage report still requires player observations.
 
-Default targeted keyboard uses XSendEvent and may be ignored. Optional virtual pad requires existing authorized uinput access, dedicated session and python-evdev. Local package index lists python313-evdev for Python 3.13. Check `python3 -m src.bridge doctor` on the desktop before considering installation. Use --pad only with no competing consumers or desktop bindings. A virtual pad is system-wide despite foreground checks. Never run the host as root. Recording is opt-in via --record-device N and a record request. See [input and replay](GAME_INPUT.md). Review drafts before `python3 -m src.routes replay TRACE`. No game protection changes.
+Targeted XSendEvent keyboard input opened Exhibition and paused the game in E15. Real key-down duration included process and focus checks. Do not use these timings for swings. Optional virtual pad mode needs authorized uinput access and a dedicated session. This machine has libevdev.so.2 but lacks python-evdev. Live gamepad discovery remains unverified. Use --pad only with no competing consumers or desktop bindings. Never run as root. Recording requires python-evdev and explicit device selection. See [input and replay](GAME_INPUT.md).

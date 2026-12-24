@@ -4,13 +4,13 @@ Use the guarded bridge from the normal desktop session. The adapters themselves 
 
 ## Host requirements
 
-The keyboard adapter calls the desktop bridge's X11 key emitter. Both controller adapters lazily import [python-evdev](https://python-evdev.readthedocs.io/en/latest/apidoc.html). On openSUSE check the exact interpreter used for the bridge with the following command. This check imports the API without creating a device.
+The keyboard adapter calls the desktop bridge's X11 key emitter. Virtual output uses [python-evdev](https://python-evdev.readthedocs.io/en/latest/apidoc.html) when present. If that package is absent, the same gamepad mapping uses the installed [libevdev.so.2 uinput API](https://www.freedesktop.org/software/libevdev/doc/latest/group__uinput.html) through ctypes. Recording always requires python-evdev. Check the bridge interpreter without creating a device.
 
 ```sh
-python3 -c 'from evdev import AbsInfo, InputDevice, UInput, ecodes; print(ecodes.BUS_VIRTUAL, ecodes.BTN_GAMEPAD)'
+python3 -c 'from src.game_input import pad_backend; print(pad_backend())'
 ```
 
-Virtual output requires Linux uinput support and access to /dev/uinput. The library may also try to open the new event node. Recording requires read access to the one selected /dev/input/eventN node. Use existing user permissions. If unavailable, stop and report the missing prerequisite. Keep the bridge unprivileged.
+The bridge diagnostic field `pad_backend` reports `python-evdev`, `libevdev.so.2` or null if unavailable. Virtual output requires explicit `--pad`, writable /dev/uinput, dedicated session confirmation and session authorization. The library may also try to open the new event node. Recording requires read access to the one selected /dev/input/eventN node. Use existing user permissions. If unavailable, stop and report the missing prerequisite. Keep the bridge unprivileged.
 
 ## State format
 
@@ -31,7 +31,7 @@ Recording takes an explicit event number. Confirm the current physical pad's eve
 
 ## Offline regression
 
-Run `python3 -m unittest -v tests.test_game_input` for nine synthetic cases. They exercise validation, release, failed writes, device filtering and sampling with fake devices. No host input permissions or game session are required.
+Run `python3 -m unittest -v tests.test_game_input tests.test_native_pad` for synthetic cases. They exercise validation, release, failed writes, device filtering, sampling and native capability setup with fake devices. No host input permissions or game session are required.
 
 ## Record and review a short trace
 

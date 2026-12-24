@@ -37,6 +37,14 @@ class ReportTests(unittest.TestCase):
         self.assertIn("blocked preflight", text)
         self.assertIn("No actions", text)
 
+    def test_health_delta_is_global(self):
+        self.append("host_health.jsonl", oom_kill=2, MemAvailable_kB=4250)
+        self.append("host_health.jsonl", oom_kill=3, MemAvailable_kB=240, VmRSS_kB=901)
+        text, _ = self.review()
+        self.assertIn("Minimum available RAM (KiB) | 240", text)
+        self.assertIn("Peak sampled game RSS (KiB) | 901", text)
+        self.assertIn("count change | 1. Victim identity unavailable", text)
+
     def test_partial(self):
         self.append("actions.jsonl", kind="requested", id="one",
                     request={"op":"sequence", "steps":[{"op":"capture"}]})

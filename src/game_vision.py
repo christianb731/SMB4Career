@@ -131,6 +131,12 @@ class Vision:
             return dict(result, reason="invalid_input_or_template")
         if not best:
             return dict(result, reason="aspect_mismatch")
+        # A menu can still be visible behind a notice or an ONLINE indicator.
+        # Never authorize its selection when any reviewed blocker also matches.
+        if "dialog" in best and best["dialog"][0] <= MAX_ERROR:
+            error, label = best["dialog"]
+            return dict(result, state="dialog", candidate="dialog", score=1-error,
+                        template=label, reason="matched")
         ranked = sorted((error, label, state) for state, (error, label) in best.items())
         error, label, state = ranked[0]
         result.update(score=1 - error, template=label, candidate=state)

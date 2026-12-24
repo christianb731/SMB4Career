@@ -2,7 +2,7 @@
 
 **CONDITIONAL GO for a short offline menu and co-op investigation only.** Zero live transitions demonstrated. The installed data describes a human co-op role change each at-bat. A CPU replacement for one participant remains unverified. [Decision and feature ratings](docs/CAREER_FEASIBILITY.md) · [Local compatibility](docs/COMPATIBILITY.md) · [Next steps](docs/NEXT_STEPS.md)
 
-This Linux/Steam project inspects an authorized local copy and records observations. It does not launch, patch, inject into or steer the game. The manual recorder accepts independently observed facts. No public live GUID sampler was found. Unknown fields stay null.
+This Linux/Steam project inspects an authorized local copy and records observations. The authorized [local bridge](docs/AUTOMATION.md) can launch the unmodified game, capture its window and send guarded controls. See the [first live Exhibition](docs/EXHIBITION_ACCEPTANCE.md). The manual recorder accepts independently observed facts. No public live GUID sampler was found. Unknown fields stay null.
 
 ## Reproduce the desk investigation
 
@@ -23,7 +23,7 @@ The baseline command reads immutable installed SQLite data, creates a local line
 python3 -m src.baseline --tools vendor/smb4-mod-tools/tools --full --plan
 ```
 
-## First live session
+## Manual recorder fallback
 
 **Desktop preflight passed in E08.** The recorder can run in a desktop terminal while the agent reviews files. Direct control of the desktop from this sandbox is unavailable. Read [preflight](docs/PREFLIGHT.md), the [batch card](experiments/BASELINE.md) and the [observation format](docs/ARCHITECTURE.md) first. For a new session on this prepared machine, run the following command in a normal desktop terminal with the game closed. Answer the four prompts only after checking each condition. Launch SMB4 manually from offline Steam only after **Guard held** appears. Never start a second guard for an active session.
 

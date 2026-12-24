@@ -1,0 +1,30 @@
+{
+  "mode": "offline_exhibition",
+  "teams": {"away":"Nemesis", "home":"Moose"},
+  "settings": {
+    "league":"Super Mega League", "park":"Sakura Hills", "weather":"Day/Fair",
+    "innings":3, "dh":true, "practice":false, "ego":[87,88,70,88]
+  },
+  "target_guid":null,
+  "modules":["events","snapshots"],
+  "sampling_hz":2, "events":["*"], "verbosity":"changes", "screenshots":true,
+  "duration_s":5400, "failure":"stop", "boundary":"visual_second_batter",
+  "experiments":[{
+    "id":"SMOKE", "assignment":{"away":"P1","home":"CPU"},
+    "annotation":"Take pitches. Require second batter and one out before requesting pause. Visual review required.",
+    "expected":{"pa_completed":1,"paused":1}
+  }],
+  "route":[
+    ["main_menu","play-pad-prompts","A","main_menu",950],
+    ["main_menu","play-offline","A","play_menu",1400],
+    ["play_menu","exhibition-offline","A","controller_assignment",1300],
+    ["controller_assignment","watch-unassigned","LEFT","team_selection",1800],
+    ["team_selection","away-team","LEFT","team_selection",1300],
+    ["team_selection","nemesis-moose-away","A","team_selection",1300],
+    ["team_selection","ready-nemesis-moose","A","settings",1900],
+    ["settings","stadium-focus","RIGHT","settings",900],
+    ["settings","sakura-day","A","lineup",1800],
+    ["lineup","yatter-play","A","exhibition_setup",1200],
+    ["exhibition_setup","confirm-play-ball","A","loading",950]
+  ]
+}

@@ -211,3 +211,111 @@ class ActionTests(unittest.TestCase):
         self.assertEqual(events[0]["kind"], "rejected")
         self.assertFalse(self.channel.reply.call_args_list[0].args[0]["ok"])
         self.pad.send.assert_not_called()
+
+    def ready_launch(self, frames, enabled=True):
+        self.vision.classify.side_effect = frames
+        self.channel.take.side_effect = [dict(op="finish")]
+        stream = self.start()
+        self.host.autostart = True
+        self.host.ready = enabled
+        with patch.object(automation.subprocess, "Popen"):
+            return [row for row in stream if row and row["kind"] == "result"]
+
+    def test_ready_is_opt_in(self):
+        self.ready_launch([dict(state="title", template="ea-ready")], enabled=False)
+        self.pad.send.assert_not_called()
+
+    def test_ready_once_and_capture_unknown_destination(self):
+        title = dict(state="title", template="ea-ready")
+        blank = dict(state="unknown", template=None)
+        records = self.ready_launch([blank, blank, title, title, blank])
+        self.pad.send.assert_called_once_with(["A"], {})
+        self.pad.release.assert_called_once()
+        action, = [row for row in records if row["request"]["op"] == "input"]
+        self.assertEqual(action["after"]["state"], "unknown")
+        self.assertIsNone(action["received"])
+        self.assertIsNone(action["responded"])
+
+    def test_ready_blocks_dialog_after_first_match(self):
+        title = dict(state="title", template="ea-ready")
+        dialog = dict(state="dialog", template="notice")
+        records = self.ready_launch([title, title, dialog, dialog])
+        self.pad.send.assert_not_called()
+        self.assertEqual(records[-2]["dispatch"], "not_sent")
+        self.assertFalse(records[-2]["ok"])
+
+    def test_ready_stops_at_other_menu(self):
+        menu = dict(state="main_menu", template="home")
+        self.ready_launch([dict(state="loading", template="intro"), menu, menu])
+        self.pad.send.assert_not_called()
+
+    def smoke_playback(self, labels, missing=None):
+        cfg = automation.pf.load(automation.pf.ROOT / "experiments/automation/exhibition.json")
+        from src.telemetry import Timeline
+        self.timeline = Timeline(cfg)
+        self.vision.folder = self.folder / "templates"
+        self.vision.folder.mkdir()
+        for name in set([s[1] for s in cfg["route"]] + [
+                "ea-ready", "blocked-online", "nemesis-moose-load", "yatter-left", "yatter-right",
+                "jock-up-next", "nemesis-one-out", "resume-offline"]):
+            if name != missing:
+                (self.vision.folder / (name + ".json")).touch()
+        self.vision.classify.side_effect = [dict(state=state, template=label) for state, label in labels]
+        self.host = automation.Automation(True, False, None, lambda _: self.channel, {},
+                                          ready=True, smoke=True)
+        with patch.object(automation.subprocess, "Popen"):
+            stream = self.host.stream(self.folder, {"install_dir":"fake", "sha256":"fake"},
+                                      cfg, self.timeline)
+            return [r for r in stream if isinstance(r, dict) and r["kind"] == "result"]
+
+    def test_smoke_route_replays_in_order_and_verifies_pause(self):
+        title = ("title", "ea-ready")
+        main = ("main_menu", "play-offline")
+        setup = ("controller_assignment", "watch-unassigned")
+        menu = ("play_menu", "exhibition-offline")
+        away = ("team_selection", "away-team")
+        ego = ("team_selection", "nemesis-moose-away")
+        ready = ("team_selection", "ready-nemesis-moose")
+        stadium = ("settings", "stadium-focus")
+        sakura = ("settings", "sakura-day")
+        lineup = ("lineup", "yatter-play")
+        confirm = ("exhibition_setup", "confirm-play-ball")
+        loading = ("loading", "nemesis-moose-load")
+        out = ("batting", "nemesis-one-out")
+        pause = ("pause", "resume-offline")
+        results = self.smoke_playback([
+            ("unknown", None), title, title, ("loading", "ea-loading"), main, main,
+            menu, menu, setup, setup, away, away, ego, ego, ready, ready, stadium, stadium,
+            sakura, sakura, lineup, lineup, confirm, confirm, loading, loading,
+            ("batting", "yatter-right"), ("batting", "jock-up-next"), out, out, pause, pause])
+        self.assertTrue(all(a["ok"] for a in results))
+        self.assertEqual([r["request"]["op"] for r in results[-3:]], ["input","wait","finish"])
+        self.assertEqual(results[-3]["request"]["buttons"], ["BACK"])
+        self.assertEqual(results[-2]["after"]["state"], "pause")
+        self.assertEqual(self.window.key.call_args_list[-2:], [call("Escape", True), call("Escape", False)])
+
+    def test_smoke_stops_on_online_indicator(self):
+        title = ("title", "ea-ready")
+        blocked = ("dialog", "blocked-online")
+        results = self.smoke_playback([title, title, title, ("loading","ea-loading"), blocked, blocked])
+        self.assertFalse(results[-2]["ok"])
+        self.assertEqual(self.window.key.call_args_list, [call("Return", True), call("Return", False)])
+
+    def test_smoke_require_private_templates_before_launch(self):
+        with self.assertRaisesRegex(ValueError, "blocked-online"):
+            self.smoke_playback([], missing="blocked-online")
+        self.window.key.assert_not_called()
+
+    def test_multiple_templates_only_allowed_while_observing(self):
+        labels = ["yatter-left", "yatter-right"]
+        self.vision.classify.side_effect = [dict(state="batting", template=t)
+                                            for t in ("unrelated", "yatter-left")]
+        result, = self.execute(dict(op="wait", expect="batting", template=labels))
+        self.assertEqual(result["after"]["template"], "yatter-left")
+        self.assertEqual(result["wait_frames"], ["000000.png","000001.png"])
+        self.pad.send.assert_not_called()
+        with self.assertRaises(ValueError):
+            automation.validate_action(dict(self.input, template=labels))
+        for bad in ([], [None], [""]):
+            with self.assertRaises(ValueError):
+                automation.validate_action(dict(op="wait", expect="batting", template=bad))

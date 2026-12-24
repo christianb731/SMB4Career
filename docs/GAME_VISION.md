@@ -47,7 +47,7 @@ file. Reserve the directory exclusively for these files. A region's error
 is mean absolute byte difference divided by 255. The worst region sets
 the template error. Each state keeps its lowest error. A match requires
 aspect ratio within 1%, error at most 0.035 and a lead of at least 0.025
-over any competing state. These are provisional synthetic thresholds.
+over any competing state. A reviewed blocking dialog within the error threshold takes priority, even over a better menu match. These are provisional synthetic thresholds.
 
 Read `state` first. Missing templates, invalid data, decoder failures,
 poor matches and ambiguous results return `unknown`. Inspect `reason`

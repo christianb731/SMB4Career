@@ -90,6 +90,19 @@ def process_state():
     return "not_seen"
 
 
+def proton_cache(path):
+    """Recognize the observed Proton cache in both writing and finalized form."""
+    if path.name not in {"vkd3d-proton.cache", "vkd3d-proton.cache.write"}:
+        return False
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024 * 1024:
+            return False
+        with path.open("rb") as stream:
+            return stream.read(4) == b"VKS\x04"
+    except OSError:
+        return False
+
+
 def inventory(env):
     roots, candidates = libraries(env)
     commands = env.get("required_commands", ["steam"])
@@ -147,9 +160,10 @@ def inventory(env):
     except (ValueError, struct.error) as exc:
         errors.append(f"PE version lookup failed ({exc})")
     result["reference_metadata_match"] = (result["build_id"], result["file_version"]) == REFERENCE
-    result["unexpected_files"] = sorted(p.name for p in game.iterdir()
-                                        if p.name.lower() not in {EXE, "steam_api64.dll", "game.cfg", "d3d12"}
-                                        or p.is_symlink())
+    result["unexpected_files"] = sorted(
+        p.name for p in game.iterdir()
+        if p.is_symlink() or (p.name.lower() not in {EXE, "steam_api64.dll", "game.cfg", "d3d12"}
+                              and not proton_cache(p)))
     if (game/"D3D12").is_dir():
         for parent, dirs, files in os.walk(game/"D3D12", onerror=raise_error):
             for name in dirs + files:

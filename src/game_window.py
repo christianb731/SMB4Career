@@ -25,8 +25,12 @@ def _run(*args, timeout=2):
             args, env={**os.environ, "LC_ALL": "C.UTF-8"}, stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=timeout,
         ).stdout
-    except (OSError, subprocess.SubprocessError) as exc:
-        raise RuntimeError(f"{Path(args[0]).name} failed or timed out") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise TimeoutError(f"{Path(args[0]).name} exceeded {timeout}s") from exc
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(f"{Path(args[0]).name} exited with status {exc.returncode}") from exc
+    except OSError as exc:
+        raise RuntimeError(f"{Path(args[0]).name} unavailable ({exc.errno})") from exc
 
 
 def _desktop():
@@ -53,7 +57,7 @@ def desktop_probe():
         _run("import", "-version")
         _run(*_HELPER)
         result["ready"] = True
-    except RuntimeError as exc:
+    except (RuntimeError, TimeoutError) as exc:
         result["error"] = str(exc)
     return result
 
@@ -140,6 +144,8 @@ class Window:
             focused = _active(xid) and focus == xid
             self._identity = identity
             return dict(pid=pid, xid=xid, title=title, focused=focused, width=width, height=height)
+        except TimeoutError:
+            raise
         except (OSError, ValueError, IndexError) as exc:
             raise RuntimeError("Unable to verify SMB4 desktop identity") from exc
 
@@ -162,7 +168,9 @@ class Window:
 
     def capture(self, path: Path):
         state = self.check()
-        png = _run("import", "-silent", "-window", hex(state["xid"]), "png:-", timeout=6)
+        # A fixed RGB format avoids palette discovery on full-resolution frames.
+        png = _run("import", "-silent", "-window", hex(state["xid"]),
+                   "-depth", "8", "-define", "png:compression-level=1", "png24:-", timeout=6)
         if self.check() != state:
             raise RuntimeError("Window changed during capture")
         dimensions = state["width"].to_bytes(4) + state["height"].to_bytes(4)

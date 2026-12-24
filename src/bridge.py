@@ -139,6 +139,7 @@ def diagnose():
     import importlib.util
     import shutil
     from .game_window import desktop_probe
+    from .game_input import pad_backend
     result = {"host_process_check":pf.process_state(), "session":os.getenv("XDG_SESSION_TYPE"),
               "desktop":os.getenv("XDG_CURRENT_DESKTOP"),
               "display":desktop_probe(),
@@ -146,6 +147,7 @@ def diagnose():
                            ("evdev","cv2","PIL","numpy")},
               "commands":{n:bool(shutil.which(n)) for n in
                           ("magick","import","wmctrl","xprop","xdpyinfo","steam","tesseract")},
+              "pad_backend":pad_backend(),
               "uinput_exists":Path("/dev/uinput").exists(),
               "uinput_writable":os.access("/dev/uinput",os.W_OK),
               "input_visible":Path("/dev/input").is_dir()}
@@ -154,6 +156,10 @@ def diagnose():
 
 def host(args):
     from .automation import Automation
+    if (args.ready or args.smoke) and not args.launch:
+        raise ValueError("--ready and --smoke require --launch")
+    if args.smoke and args.pad:
+        raise ValueError("The reviewed smoke route uses keyboard prompts")
     report = diagnose()
     print(json.dumps(report,indent=2),flush=True)
     publish(root()/"desktop-probe.json",dict(utc=pf.now().isoformat(),**report))
@@ -165,9 +171,13 @@ def host(args):
         raise RuntimeError("Missing desktop dependency. See above.")
     print("This session authorizes local SMB4 launch, window capture, focus, offline controls and graceful close.")
     print("Emergency stop: python3 -m src.bridge stop or Ctrl+C here. Keep this terminal open.")
+    if args.smoke:
+        print("Replay offline Nemesis at Moose through the first out and pause. Leave the game focused.")
+    if args.ready or args.smoke:
+        print("After launch, check the EA READY prompt twice, press A once and capture the result.")
     if args.pad:
-        if not report["uinput_writable"] or not report["packages"]["evdev"]:
-            raise RuntimeError("Virtual pad unavailable. See docs/AUTOMATION.md.")
+        if not report["uinput_writable"] or not report["pad_backend"]:
+            raise RuntimeError("Virtual pad unavailable. See docs/GAME_INPUT.md.")
         if input("Dedicated game session, no other controller consumers or desktop bindings? [yes/no] ") != "yes":
             return 2
     if args.record_device is not None:
@@ -178,7 +188,8 @@ def host(args):
     def interrupt(signum, frame):
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, interrupt)
-    return desktop.main(automation=Automation(args.launch,args.pad,args.record_device,Channel,report))
+    return desktop.main(automation=Automation(args.launch,args.pad,args.record_device,Channel,report,
+                                              ready=args.ready or args.smoke, smoke=args.smoke))
 
 
 def main():
@@ -186,6 +197,8 @@ def main():
     sub = p.add_subparsers(dest="cmd",required=True)
     h = sub.add_parser("host")
     h.add_argument("--launch",action="store_true")
+    h.add_argument("--ready",action="store_true",help="press A once at the reviewed EA READY prompt")
+    h.add_argument("--smoke",action="store_true",help="run the calibrated offline keyboard Exhibition")
     h.add_argument("--pad",action="store_true")
     h.add_argument("--record-device",type=int)
     for op in ("doctor","status","capture","activate","launch","close","stop","finish",

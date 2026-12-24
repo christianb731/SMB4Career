@@ -63,16 +63,23 @@ def validate_action(req, nested=False):
     if "expect" in req or op in ("wait","recover") or (nested and op=="input"):
         if not isinstance(req.get("expect"),str) or req["expect"] not in STATES-{"unknown","dialog"}:
             raise ValueError("Expected a known destination state")
-    if "template" in req and (not isinstance(req["template"],str) or not req["template"]):
-        raise ValueError("Expected template label")
+    if "template" in req:
+        label = req["template"]
+        if op == "wait" and isinstance(label, list):
+            if not 1 <= len(label) <= 8 or not all(isinstance(t, str) and t for t in label):
+                raise ValueError("Expected one to eight template labels")
+        elif not isinstance(label, str) or not label:
+            raise ValueError("Expected template label")
     number(req.get("timeout_s",5),.1,60)
     if op=="record":
         number(req.get("seconds"),.2,30)
 
 
 class Automation:
-    def __init__(self, launch, pad, record_device, channel_factory, probe):
+    def __init__(self, launch, pad, record_device, channel_factory, probe, *, ready=False, smoke=False):
         self.autostart = launch
+        self.ready = ready
+        self.smoke = smoke
         self.pad = pad
         self.record_device = record_device
         self.channel_factory = channel_factory
@@ -106,6 +113,7 @@ class Automation:
             raise Stopped("Session time limit reached")
         if time.monotonic() >= self.deadline:
             raise TimeoutError("Action deadline reached")
+        self.health.sample(time.monotonic(), self.window._identity)
 
     def focus(self):
         self.check()
@@ -134,7 +142,7 @@ class Automation:
         self.last_frame = dict(visual,png=path.name,utc=pf.now().isoformat())
         return self.last_frame
 
-    def wait(self, seconds, expect=None, template=None, startup=False):
+    def wait(self, seconds, expect=None, template=None, startup=False, captures=None):
         until = time.monotonic()+seconds
         message = "No matching frame"
         while True:
@@ -146,16 +154,21 @@ class Automation:
                     raise
                 message = str(exc)
             else:
+                if captures is not None:
+                    captures.append(frame["png"])
                 if time.monotonic()>until:
                     raise TimeoutError("Capture exceeded wait timeout")
                 if frame["state"]=="dialog" and not startup:
                     raise RuntimeError("Unexpected dialog")
-                if (not expect or frame["state"]==expect) and (not template or frame["template"]==template):
+                allowed = template if isinstance(template, list) else [template]
+                if (not expect or frame["state"]==expect) and (not template or frame["template"] in allowed):
                     return frame
+                if template == "ea-ready" and frame["state"] not in {"unknown", "loading"}:
+                    raise RuntimeError("Startup passed the reviewed READY prompt")
                 message = f"Observed {frame['state']}, expected {expect}"
             if time.monotonic() >= until:
                 raise TimeoutError(message)
-            self.sleep(.55 if startup else .15)
+            self.sleep(1.5 if template == "ea-ready" else .55 if startup else .15)
 
     def release(self, disconnect=False):
         if self.device:
@@ -190,6 +203,23 @@ class Automation:
         row["dispatch"] = "steam_invoked"
         row["after"] = self.wait(85,startup=True)
         row["window"] = self.focus()
+
+    def startup_prompt(self, launch):
+        """One opt-in startup step. Only an explicit smoke run continues."""
+        if not self.ready or not launch["ok"] or self.done:
+            return
+        if launch["after"]["state"] not in {"unknown", "loading", "title"}:
+            return
+        self.deadline = min(self.end, time.monotonic() + 90)
+        matched = self.action(dict(op="wait", expect="title", template="ea-ready", timeout_s=60))
+        if not matched["ok"] or self.done:
+            print("READY prompt unavailable. Inspect the private frames.", flush=True)
+            return
+        # input captures and validates a fresh frame and rechecks foreground focus.
+        result = self.action(dict(op="input", before="title", template="ea-ready",
+                                  buttons=["A"], hold_ms=120, delay_ms=1400, timeout_s=12))
+        print("READY dispatch", result["dispatch"], result.get("error", "review next frame"), flush=True)
+        return result
 
     def operate(self, req, row):
         op = req["op"]
@@ -236,7 +266,9 @@ class Automation:
         else:
             row["window"] = self.focus()
             if op=="wait":
-                row["after"] = self.wait(req.get("timeout_s",5),req["expect"],req.get("template"))
+                row["wait_frames"] = []
+                row["after"] = self.wait(req.get("timeout_s",5),req["expect"],req.get("template"),
+                                         captures=row["wait_frames"])
                 return
             row["before"] = before = self.snap()
             if op=="capture":
@@ -324,13 +356,20 @@ class Automation:
         return row
 
     def stream(self, folder, report, cfg, timeline):
+        from .host_health import HostHealth
+
         self.folder = folder
         self.frames = folder/"frames"
         self.frames.mkdir(mode=0o700)
         self.timeline = timeline
         self.window = Window(Path(report["install_dir"]))
         self.vision = Vision(pf.PRIVATE/"templates"/report["sha256"])
+        if self.smoke:
+            from .exhibition import plan, steps
+            smoke_steps = steps(*plan(cfg, self.vision.folder))
+            self.context = dict(experiment="SMOKE", match="M1", segment="offline-keyboard")
         self.start = time.monotonic()
+        self.health = HostHealth(folder, self.start)
         self.deadline = self.end = self.start + cfg["duration_s"]
         self.channel = self.channel_factory(folder.name)
         print(f"Bridge active {folder.name}. Emergency stop with Ctrl+C.",flush=True)
@@ -338,12 +377,13 @@ class Automation:
             if not self.pad:
                 self.connect()
             first = self.autostart
+            automatic = None
             tick = 0
             while not self.done:
                 self.deadline = self.end
                 self.check()
                 try:
-                    req = {"op":"launch"} if first else self.channel.take()
+                    req = {"op":"launch"} if first else automatic or self.channel.take()
                 except (ValueError,OSError,TypeError,KeyError,RecursionError) as exc:
                     self.log(kind="rejected",error=str(exc))
                     self.channel.reply({"ok":False,"error":"Rejected local message"})
@@ -351,7 +391,18 @@ class Automation:
                 if req is not None:
                     self.deadline = min(self.end,time.monotonic()+115)
                     result = self.action(req)
-                    if not first:
+                    if first:
+                        ready = self.startup_prompt(result)
+                        if self.smoke and ready and ready["ok"]:
+                            automatic = next(smoke_steps)
+                    elif automatic:
+                        automatic = None
+                        if result["ok"]:
+                            try:
+                                automatic = smoke_steps.send(result)
+                            except StopIteration:
+                                print("Review the pause captures and PA evidence.", flush=True)
+                    else:
                         self.channel.reply(result)
                     first = False
                     print(f"{req.get('op')}: {result.get('error','complete')}",flush=True)

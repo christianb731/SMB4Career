@@ -1,5 +1,7 @@
 # Next session
-**Current priority** — Resume the [automation bridge](AUTOMATION.md) before manual B01 or player-lock work. The bridge host replaces the manual recorder for this test.
+Start with the [24 December automation handoff](HANDOFF.md). Run the independent keyboard replay before the broader research batch below.
+
+**Current priority** — Review [E15 and E16](EXHIBITION_ACCEPTANCE.md) and validate the [single-command keyboard replay](AUTOMATION.md) on another offline Exhibition. E16 timed out when the starting pitcher changed. The revised detector recognizes both saved batting layouts. Require a fresh independent match without recovery. Keep automation separate from the original Moose–Sirloins B01 and leave player-lock changes disabled.
 
 Follow the [tiered model strategy](../AGENTS.md#model-strategy) throughout. Astra High orchestrates. Escalate to the highest available Astra effort for ownership, architecture, complex reverse engineering, unresolved failures and conflicting evidence. Luna executes repeatable checks and maintains records. Terra handles the visual session. Sol compares the structured observations and turns successful methods into scripts and tests. Astra decides whether the evidence warrants the next experiment.
 

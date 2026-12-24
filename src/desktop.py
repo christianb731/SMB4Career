@@ -20,7 +20,8 @@ def main(automation=None):
         if not sys.stdin.isatty() or preflight.process_state() != "not_seen":
             raise ValueError("Use a desktop terminal with visible host processes and SMB4 closed.")
         environment = preflight.load(preflight.DEFAULT_ENV.with_name("environment.local.json"))
-        batch = preflight.load(preflight.PRIVATE / "batch.json")
+        batch = preflight.load(preflight.ROOT / "experiments/automation/exhibition.json"
+                               if getattr(automation, "smoke", False) else preflight.PRIVATE / "batch.json")
         confirmations = {}
         for key, question in QUESTIONS.items():
             if input(f"{question} [yes/no] ").strip().lower() != "yes":

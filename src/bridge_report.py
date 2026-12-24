@@ -123,6 +123,30 @@ def write_table(stream, records):
         writer.writerow({key: cell(value) for key, value in row.items()})
 
 
+def health_summary(folder, warnings):
+    if not (folder / "host_health.jsonl").exists():
+        return ["Host memory samples unavailable."]
+    samples = list(rows(folder, "host_health.jsonl", warnings))
+    result = [f"Host memory samples collected: {len(samples)}."]
+    for key, label, op in (
+        ("MemAvailable_kB", "Minimum available RAM (KiB)", min),
+        ("SwapFree_kB", "Minimum free swap (KiB)", min),
+        ("memory_full_avg10", "Peak 10-second full memory pressure (%)", max),
+        ("VmRSS_kB", "Peak sampled game RSS (KiB)", max),
+        ("VmSwap_kB", "Peak sampled game swap (KiB)", max),
+    ):
+        values = [s[key] for s in samples if type(s.get(key)) in (int, float)]
+        if values:
+            result.append(f"- {label} | {op(values)}")
+    kills = [s["oom_kill"] for s in samples if type(s.get("oom_kill")) is int]
+    if len(kills) >= 2:
+        delta = kills[-1] - kills[0]
+        result.append(f"- System-wide OOM kill count change | {delta}. Victim identity unavailable.")
+        if delta > 0:
+            warnings.append("The host reported an OOM kill. Check system evidence before retrying.")
+    return result
+
+
 def report(session):
     if not re.fullmatch("[a-f0-9]{32}", session):
         raise ValueError("Invalid session ID")
@@ -158,6 +182,7 @@ def report(session):
     def candidates(predicate):
         return ", ".join(row["id"] for row in records if predicate(row)) or "missing"
 
+    health = health_summary(folder, warnings)
     lines = [
         f"# Private bridge review for {session}", "",
         "Acceptance pending manual review. Verify the ordered frames and timestamps against independent observations.",
@@ -167,7 +192,7 @@ def report(session):
         f"Actions: {len(records)}, failed: {sum(r['ok'] is False for r in records)}, "
         f"timeouts: {sum(r['timeout'] is True for r in records)}, "
         f"recovery attempts: {sum(r['recovery_attempts'] == 1 for r in records)}", "",
-        "## Provisional acceptance checklist", "",
+        "## Host health", "", *health, "", "## Provisional acceptance checklist", "",
         "Each candidate needs independent review. Labels and event counts can reflect the same frame.",
         "- [ ] Confirm launch and the focused game window. Candidates: " +
         candidates(lambda r: r["dispatch"] == "steam_invoked"),
