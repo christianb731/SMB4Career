@@ -19,3 +19,15 @@ Prefer a tested script for repeat work. Luna may run predefined checks outside l
 Use the authorized local installation only. Keep the game unmodified. No online modes, protection bypasses, authentication actions, process injection, memory writes, unapproved input automation, franchise edits or installs. Never accept account terms for the player. No proprietary content, private captures, saves, host paths or account identifiers in shareable files. Keep artifacts/ and vendor/ private. Never commit a generated lineup or session.
 
 Use python3 -m unittest -v. Recheck the locked preflight for each live session, even after a standalone check. Record skipped, invalid and failed results. Preserve contrary evidence and disproven hypotheses. Label source, build, experiment, scope and confidence. Never convert a mock, text label, stored lineup or device event into proof of a live assignment. Require independently reliable tracking, a supported mechanism and a validated boundary before any gameplay change. No career features while this gate is closed.
+
+## Automatic Git milestones for every project agent
+
+At session start inspect branch, upstream, remotes, status and staged and unstaged changes. Preserve existing user edits. Only the main orchestrator stages, commits and pushes. Every worker reports owned files, verification and rationale to the orchestrator and waits for coordination before changing shared files.
+
+After each meaningful implementation milestone, completed experiment, verified fix or significant documentation update, automatically commit and push the focused group before moving on. Group related small edits. Review the diff including new files, confirm ownership and exclude game assets, private evidence, credentials, saves and unrelated edits. From the project root use the following command with individual reviewed file paths.
+
+    scripts/milestone "Describe the change" "Explain the reason and verification" path1 path2
+
+The helper targets this repository's main branch on origin. Check the destination first. It runs unittest for code and checks whitespace. Run additional relevant tests when practical. Record any skipped checks and why. If a file contains mixed ownership, stage only reviewed hunks with git add -p, inspect the complete staged diff, run applicable tests, then git commit with a descriptive subject and rationale and git push --no-follow-tags origin HEAD. Leave pre-existing staged changes alone. Coordinate pending worker writes before staging.
+
+Verify the remote branch tip against the local commit. On failure preserve the local commit, report its hash and the error, and retry a normal push when available. Never force-push, rewrite history, or use destructive Git operations without explicit user approval. Keep private captures and diagnostics under artifacts/.

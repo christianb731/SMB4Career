@@ -15,3 +15,37 @@ __pycache__/
 *.jpg
 .venv/
 vendor/
+
+# Private desktop state, credentials and local overrides
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+# Game assets, saves and research outputs
+*.sav.*
+*.save
+*.pak
+*.big
+*.bundle
+*.bank
+*.wem
+*.pdb
+*.dmp
+*.cache
+*.cache.write
+*.bak
+*.tmp
+*.swp
+*~
+.pytest_cache/
+.coverage
+build/
+dist/
