@@ -1,0 +1,21 @@
+# SMB4 player-lock research
+
+Read README.md, docs/EXPERIMENT_LEDGER.md and docs/HYPOTHESES.md first. The orchestrator owns the decision and selects the next experiment. Use the role definitions in agents/ for scoped work. Only one smb4-game-test worker may hold a live session. Everyone else stays offline from the game. Parallel work needs disjoint file ownership.
+
+## Model strategy
+
+Use GPT-6.3 Astra (`gpt-6.3-astra`) with high reasoning for orchestration. Escalate to its highest available effort (currently `persistent`) for complex reverse engineering, control ownership, architecture, unexplained failures and contradictory evidence. Check available models and efforts before dispatch. If the current session cannot change effort, use a highest-effort Astra research worker for the investigation and retain the final decision with the orchestrator. Never assign ambiguous interpretation to a lower tier.
+
+| Worker | Model | Scope |
+|---|---|---|
+| smb4-research | gpt-6.3-astra | Complex investigations, alternative explanations and falsification |
+| smb4-development | gpt-6.2-sol | Conventional code, reusable diagnostics and tests |
+| smb4-analysis | gpt-6.2-sol | Structured comparisons, anomalies and evidence gaps |
+| smb4-game-test | gpt-6.1-terra | Visual observations, screenshot interpretation and authorized menu navigation |
+| smb4-routine | gpt-6-luna | Predefined experiment scripts, deterministic checks, data collection and documentation |
+
+Prefer a tested script for repeat work. Luna may run predefined checks outside live play. During a live batch the sole operator runs the scripts and retains the lock. Use Terra whenever visual judgment is required. Return discrepancies, source references and raw observations to Astra before deciding what they mean. Minimize total builds, launches and human iterations. After a successful investigation, preserve a reusable command, expected results and a regression fixture wherever practical.
+
+Use the authorized local installation only. Keep the game unmodified. No online modes, protection bypasses, authentication actions, process injection, memory writes, unapproved input automation, franchise edits or installs. Never accept account terms for the player. No proprietary content, private captures, saves, host paths or account identifiers in shareable files. Keep artifacts/ and vendor/ private. Never commit a generated lineup or session.
+
+Use python3 -m unittest -v. Recheck the locked preflight for each live session, even after a standalone check. Record skipped, invalid and failed results. Preserve contrary evidence and disproven hypotheses. Label source, build, experiment, scope and confidence. Never convert a mock, text label, stored lineup or device event into proof of a live assignment. Require independently reliable tracking, a supported mechanism and a validated boundary before any gameplay change. No career features while this gate is closed.

@@ -1,0 +1,17 @@
+{
+  "steam_library": null,
+  "save_dir": null,
+  "tool_roots": [],
+  "expected_build_id": "17068112",
+  "expected_file_version": "1.0.67709.0",
+  "expected_sha256": null,
+  "backup_id": null,
+  "required_commands": ["steam"],
+  "attestation": {
+    "checked_at_utc": null,
+    "offline": false,
+    "clean_install_and_launch_options": false,
+    "game_closed": false,
+    "no_other_worker": false
+  }
+}

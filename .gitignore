@@ -1,0 +1,17 @@
+artifacts/
+config/*.local.json
+__pycache__/
+*.py[cod]
+*.sav
+*.sqlite*
+*.exe
+*.dll
+*.mt
+*.mt.*
+*.db
+*.log
+*.zip
+*.png
+*.jpg
+.venv/
+vendor/

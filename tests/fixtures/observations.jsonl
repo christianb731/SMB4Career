@@ -1,0 +1,14 @@
+{"experiment":"B01","match":"toy","segment":"1","mark":"match_started","inning":1,"half":"top","score":[0,0]}
+{"experiment":"B01","match":"toy","segment":"1","pa":"a","mark":"pa_started","half":"top","inning":1,"batter_guid":"00000000-0000-4000-8000-000000000001","control":"human","control_evidence":"synthetic"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"a","mark":"pitch_released","pitch_id":"1","pitch_outcome":"foul"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"a","mark":"pitch_released","pitch_id":"1","pitch_outcome":"foul"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"a","mark":"pitch_released","pitch_id":"2"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"a","mark":"ball_in_play","pitch_id":"2"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"b","mark":"pa_started","inning":1,"half":"top","paused":false}
+{"experiment":"B01","match":"toy","segment":"1","pa":"a","mark":"pa_completed","pa_outcome":"groundout","batter_guid":"00000000-0000-4000-8000-000000000001"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"b","paused":true,"note":"synthetic pause"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"b","paused":false}
+{"experiment":"B01","match":"toy","segment":"1","pa":"b","mark":"pa_completed","pa_outcome":"flyout","outs":2}
+{"experiment":"B01","match":"toy","segment":"1","pa":"c","mark":"pa_started","half":"top"}
+{"experiment":"B01","match":"toy","segment":"1","pa":"c","mark":"pa_completed","pa_outcome":"strikeout","outs":3,"half":"top"}
+{"experiment":"B01","match":"toy","segment":"1","half":"bottom","outs":0,"note":"end of synthetic excerpt"}

@@ -1,0 +1,9 @@
+# Next session
+**Current priority** — Resume the [automation bridge](AUTOMATION.md) before manual B01 or player-lock work. The bridge host replaces the manual recorder for this test.
+
+Follow the [tiered model strategy](../AGENTS.md#model-strategy) throughout. Astra High orchestrates. Escalate to the highest available Astra effort for ownership, architecture, complex reverse engineering, unresolved failures and conflicting evidence. Luna executes repeatable checks and maintains records. Terra handles the visual session. Sol compares the structured observations and turns successful methods into scripts and tests. Astra decides whether the evidence warrants the next experiment.
+
+1. Review [compatibility](COMPATIBILITY.md). A verified private copy and staged restore exist on this machine. Recheck byte stability with SMB4 closed. Work from a normal desktop terminal with visible host processes. Verify Steam offline mode, launch options, absence of conflicting mods, operator availability and game-only captures. Do not bypass guard failures.
+2. Re-run the [read-only baseline](DEPENDENCIES.md) after any build change and inspect the local lineup card. Follow [preflight](PREFLIGHT.md) and run the guarded batch in the [README](../README.md).
+3. Execute [B01 → B03 → B02](../experiments/BASELINE.md) in one launch if possible. Add B04 and B05 with a second participant. Track menu evidence even if every runtime GUID remains unavailable. Keep PA transfers disabled.
+4. Compare evidence with src.compare, update both ledgers and preserve failures. If neither menu offers a reversible role assignment and no CPU partner exists, stop dynamic work unless new supported evidence appears. If a route exists, independently validate GUIDs and the boundary before [A–C](CONTROL_TRANSITIONS.md). No automatic targeting until manual round trips work.

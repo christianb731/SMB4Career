@@ -1,0 +1,20 @@
+# Hypothesis ledger
+
+Updated 2026-12-24. Confidence refers to the proposition within its stated scope. Keep every row, including disproven ones. Link new observations to [experiment IDs](EXPERIMENT_LEDGER.md).
+
+| ID and proposition | Supporting evidence | Contrary evidence or caveat | Proposed experiment | If true | If false | Actual result | Confidence | Status | Next action |
+|---|---|---|---|---|---|---|---|---|---|
+| H01 Local data matches reference samples | Build/version match | Proton runtime differs | E02 compare seven fixtures | All match | Digest mismatch | 7/7 matched | High | Verified | Repeat after updates |
+| H02 Stored GUIDs resolve the two teams’ planned DH slots | Database notes | Variant selection matters | E03 exact joins | Unique roster hits | Null, collision or wrong team | Both teams resolved | High | Verified | Compare visible starters |
+| H03 Each stock DH lineup stores nine defensive positions directly | Nine baseball defenders | Separate rotation | E03 count slots | Nine in defense | Fewer than nine | Eight each | High in rejection | Disproven | Resolve active pitcher separately |
+| H04 Live GUID follows one player across roles | Contributor’s 13-player play | Actor gaps and substitutions | B01 plus independent feed | Same key across roles | Missing or changed key | No local feed | Medium | Community reported | Find supported source |
+| H05 Scoreboard index always identifies the active PA | Visible sequence | Contributor saw slot 6 vs display 7 | B01 compare active record | Same index | Lag or reuse | Community counterexample only | Low | Inconclusive | Retain both indices separately |
+| H06 Co-op alternates offense by PA and defense by inning | E02 help and player reports | Walk, inning end and reset rule unknown | B04 successive turns | P1/P2 exchange | Fixed or different cadence | Local text corroborated only | Medium | Partially supported | Observe duties |
+| H07 CPU can occupy a partner role | CPU batting and co-op exist | Human-only descriptions | B04 inspect options | Native CPU slot | Only local humans | No direct evidence | Low | Hypothesized | Check team setup |
+| H08 Both Play and Watch allow reversible assignment | Separate modes and party UI | No explicit pause match in E02 | B01/B03 menu inventory | Reciprocal option | Exit or finish only | Live check blocked | Low | Blocked | Check local menus |
+| H09 Disconnect alone transfers batting to CPU | Device disengagement | Reconnect prompt and pause report | B05 compared to hands-off human | Explicit CPU role and autonomous swing | Pause or human fallback | Prompt text only | Low | Hypothesized | Observe recovery |
+| H10 Watch and Play have equivalent simulation state | Same sport and visible roles | Recorder Watch test inconclusive | B03 compare phase, lineup and rulings | Equivalent trace | Missing identities or phases | No live samples | Low | Uninvestigated | Compare valid captures |
+| H11 A pre-windup pause is a safe handoff point | E02 action timing constraints | Finalization delay and queued decisions | B01 observe settled window | All systems stable | Divergence or delayed state | No validated boundary | Low | Hypothesized | Sample around prior ruling |
+| H12 Finish Later can change saved-game participation | Report linked in native evidence | Mode unspecified, reload | Deferred disposable continuation | Watch and play both available | Same assignment forced | No local attempt | Low | Community reported | Defer outside Exhibition |
+| H13 Franchise GUID survives transfers and seasons | Raw SMB Tools joins | Learned aliases can mask replacements | Deferred exact pre/post snapshots | Same key | New or ambiguous ID | No personal save analysis | Medium | Uninvestigated | Require raw lineage |
+| H14 Recorder rejects stale evidence and duplicate events in tested cases | E04 fixture | Synthetic scope | Unit tests and import | Correct counts and gaps | Repeated ruling or carryover | Duplicate suppressed, missing observations retained | High for fixtures | Verified | Add regression for each real failure |

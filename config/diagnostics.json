@@ -1,0 +1,21 @@
+{
+  "mode": "offline_exhibition",
+  "teams": {"away": "Moose", "home": "Sirloins"},
+  "settings": {"league": "Super Mega League", "park": "Motor Yard", "innings": 3, "ego": 50, "dh": true, "rotation_slot": 1},
+  "target_guid": null,
+  "modules": ["events", "snapshots", "identity"],
+  "sampling_hz": 2,
+  "events": ["*"],
+  "verbosity": "changes",
+  "screenshots": true,
+  "duration_s": 5400,
+  "failure": "continue",
+  "boundary": "settled_after_pa_before_windup",
+  "experiments": [
+    {"id":"B01","assignment":{"away":"P1","home":"CPU"},"annotation":"Normal batting, pause menu, runner and defensive roles, substitution, replay.","expected":{"match_started":1,"pa_started":3,"pa_completed":3,"paused":1,"resumed":1,"half_changed":1,"match_ended":1}},
+    {"id":"B02","assignment":{"away":"CPU","home":"P1"},"annotation":"Swap only the human side. Compare the same away batters.","expected":{"pa_completed":3,"half_changed":1}},
+    {"id":"B03","assignment":{"away":"CPU","home":"CPU"},"annotation":"Watch Game. Compare prompts and autonomous batting.","expected":{"pa_completed":3,"paused":1}},
+    {"id":"B04","assignment":{"away":"P1+P2","home":"CPU"},"annotation":"Local co-op. Observe who bats, runs, pitches and fields.","expected":{"pa_completed":3,"half_changed":1}},
+    {"id":"B05","assignment":{"away":"P1","home":"P2"},"annotation":"Local versus. Check assignment screen and reconnect at dead ball if supported.","expected":{"controller_disconnected":1,"controller_connected":1}}
+  ]
+}
