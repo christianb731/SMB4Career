@@ -22,6 +22,8 @@ Use python3 -m unittest -v. Recheck the locked preflight for each live session, 
 
 ## Automatic Git milestones for every project agent
 
+This is an agent-driven workflow. Invoke the helper automatically at milestone boundaries. When sandbox permissions require review, request approval for the scoped helper command. Use `git pull --ff-only origin main` when synchronization is needed after checking local edits. Workers leave Git operations to the orchestrator.
+
 At session start inspect branch, upstream, remotes, status and staged and unstaged changes. Preserve existing user edits. Only the main orchestrator stages, commits and pushes. Every worker reports owned files, verification and rationale to the orchestrator and waits for coordination before changing shared files.
 
 After each meaningful implementation milestone, completed experiment, verified fix or significant documentation update, automatically commit and push the focused group before moving on. Group related small edits. Review the diff including new files, confirm ownership and exclude game assets, private evidence, credentials, saves and unrelated edits. From the project root use the following command with individual reviewed file paths.

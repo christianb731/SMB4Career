@@ -24,11 +24,21 @@ done
 if [ "${run_tests:-no}" = yes ]; then
     python3 -m unittest -q
 fi
-git add -- "$@"
-git diff --cached --check
-git diff --cached --stat
+git add --intent-to-add -- "$@"
+git diff --check HEAD -- "$@"
+git diff --stat HEAD -- "$@"
 git commit --only -m "$subject" -m "$reason" -- "$@"
 if ! git push --no-follow-tags origin HEAD:refs/heads/main; then
     echo "Push failed. Local commit retained: $(git rev-parse HEAD)" >&2
     exit 1
 fi
+local_tip=$(git rev-parse HEAD)
+remote_tip=$(git ls-remote --exit-code origin refs/heads/main) || {
+    echo "Unable to verify the push. Local commit retained: $local_tip" >&2
+    exit 1
+}
+if [ "${remote_tip%%[[:space:]]*}" != "$local_tip" ]; then
+    echo "Remote main differs from local commit $local_tip. Review before retrying." >&2
+    exit 1
+fi
+echo "Verified origin/main at $local_tip"
