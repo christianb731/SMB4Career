@@ -10,7 +10,7 @@ from .bridge_report import rows
 STAGES = (
     "play-offline", "exhibition-offline", "watch-unassigned", "ready-nemesis-moose",
     "sakura-day", "yatter-play", "confirm-play-ball", "nemesis-moose-load",
-    "yatter-batting", "jock-up-next", "nemesis-one-out", "resume-offline",
+    "first-batter", "up-to-bat", "nemesis-one-out", "resume-offline",
 )
 
 
@@ -122,8 +122,8 @@ def report(session):
         label = visual.get("template")
         if label == "blocked-online":
             blocked.append(name)
-        if label in ("yatter-left", "yatter-right"):
-            label = "yatter-batting"
+        if label in ("lhb-no-outs", "rhb-no-outs"):
+            label = "first-batter"
         if label in STAGES and name in references:
             matches[name] = label
         elif label in STAGES:
@@ -133,17 +133,17 @@ def report(session):
     if unreferenced:
         gaps.append(f"{unreferenced} frames without action references, including possible wait polls")
     ordered, missing = [], []
-    lower = jock = ""
+    lower = card = ""
     for stage in STAGES:
         png = next((name for name, label in matches.items() if name > lower and label == stage), None)
         if png is None:
             missing.append(stage)
             continue
         ordered.append(dict(template=stage, png=png, captures=references[png]))
-        if stage == "jock-up-next":
-            jock = png
+        if stage == "up-to-bat":
+            card = png
         lower = png
-    pause = _pause(results, matches, jock)
+    pause = _pause(results, matches, card)
     if pause:
         ordered = [item for item in ordered if item["template"] not in STAGES[-2:]]
         for stage, field in zip(STAGES[-2:], ("before", "after")):

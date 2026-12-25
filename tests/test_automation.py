@@ -263,8 +263,8 @@ class ActionTests(unittest.TestCase):
         self.vision.folder = self.folder / "templates"
         self.vision.folder.mkdir()
         for name in set([s[1] for s in cfg["route"]] + [
-                "ea-ready", "blocked-online", "nemesis-moose-load", "yatter-left", "yatter-right",
-                "jock-up-next", "nemesis-one-out", "resume-offline"]):
+                "ea-ready", "blocked-online", "nemesis-moose-load", "lhb-no-outs", "rhb-no-outs",
+                "up-to-bat", "nemesis-one-out", "resume-offline"]):
             if name != missing:
                 (self.vision.folder / (name + ".json")).touch()
         self.vision.classify.side_effect = [dict(state=state, template=label) for state, label in labels]
@@ -294,7 +294,7 @@ class ActionTests(unittest.TestCase):
             ("unknown", None), title, title, ("loading", "ea-loading"), main, main,
             menu, menu, setup, setup, away, away, ego, ego, ready, ready, stadium, stadium,
             sakura, sakura, lineup, lineup, confirm, confirm, loading, loading,
-            ("batting", "yatter-right"), ("batting", "jock-up-next"), out, out, pause, pause])
+            ("batting", "lhb-no-outs"), ("batting", "up-to-bat"), out, out, pause, pause])
         self.assertTrue(all(a["ok"] for a in results))
         self.assertEqual([r["request"]["op"] for r in results[-3:]], ["input","wait","finish"])
         self.assertEqual(results[-3]["request"]["buttons"], ["BACK"])
@@ -329,11 +329,11 @@ class ActionTests(unittest.TestCase):
         self.window.key.assert_not_called()
 
     def test_multiple_templates_only_allowed_while_observing(self):
-        labels = ["yatter-left", "yatter-right"]
+        labels = ["lhb-no-outs", "rhb-no-outs"]
         self.vision.classify.side_effect = [dict(state="batting", template=t)
-                                            for t in ("unrelated", "yatter-left")]
+                                            for t in ("unrelated", "rhb-no-outs")]
         result, = self.execute(dict(op="wait", expect="batting", template=labels))
-        self.assertEqual(result["after"]["template"], "yatter-left")
+        self.assertEqual(result["after"]["template"], "rhb-no-outs")
         self.assertEqual(result["wait_frames"], ["000000.png","000001.png"])
         self.pad.send.assert_not_called()
         with self.assertRaises(ValueError):

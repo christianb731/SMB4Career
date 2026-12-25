@@ -169,3 +169,19 @@ Session `aab8acd9eb1d429e98241965d0f607e4`, E17 build, 2880×1800. Repeatability
 Session `57240d8c885a4fc7a6050394352a8de7`, E17 build, 2880×1800. Repeatability batch, run 3 of 3. Operator hands off. **Unattended pass.** 22 requests and 22 results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Raul Strikes started: `yatter-right` matched at 170 s (0.999, frame 108), `jock-up-next` at 197 s (1.0, frame 120) and `nemesis-one-out` at 207 s (0.997, frame 124). BACK was sent at 213 s, and `resume-offline` matched on 126 (0.996) and was confirmed on 127 (0.998). Visual review by Claude: the Up to Bat card for Sports followed Yatter. On frame 124 the scoreboard shows top of the 1st, 0–0 count, one out, with Sports at bat. The HUD was hidden between pitches, so Yatter's exact outcome is not visible, but the out is. Two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
 
 **Batch summary (E30–E32):** 3 of 3 unattended passes. Together with E29, that is 4 consecutive passes since the last template change (E28). The intervening failures came from mouse use (E23–E24), stadium- and count-dependent templates (E25, E27, E28) and one walk (E26). Every pass used the `yatter-right` layout (Silvio, Strikes or Cannon starting). The `yatter-left` layout (Rockman) has only offline evidence (E28 frames).
+
+## C01 · Handedness batting templates · 25 December 2026 UTC
+
+Offline calibration change, no game launched. The user asked for templates based on handedness rather than specific players. `yatter-left`, `yatter-right`, `jock-up-next` and `yatter-card` were retired (suffix `.player-specific.retired`) in both the 16:9 and 16:10 sets. In their place:
+- `rhb-no-outs`, taught on E15 frame 104 (16:9) and E28 frame 109 (16:10).
+- `lhb-no-outs`, taught on E16 frame 128 and E29 frame 107.
+- `up-to-bat`, taught on E15 frame 122 and E29 frame 118.
+
+The route waits for `lhb-no-outs` or `rhb-no-outs`, then `up-to-bat`. The smoke review stages are now `first-batter` and `up-to-bat`. The regions read only fixed HUD and card parts. Both HUD templates include the zero-out lights, so they cannot take one-out frames from `nemesis-one-out`. That would happen otherwise, because a wait accepts only the single best label.
+
+Offline checks across all 16:9 and 16:10 sessions:
+- `lhb-no-outs` matches every left-handed first-batter HUD frame (E16, E22, E25–E27, E29–E32).
+- `rhb-no-outs` matches E15, E28, and E18 at Swagger Center (0.968).
+- `up-to-bat` matches both Up to Bat sequences in every session at about 0.99, including E18 (Sports, Taters) and E16 when taught on E15. It matches no other frame.
+
+A first card attempt that included the header, the labels and the PRESSURE box failed held-out frames (errors up to 0.18), because those panels are see-through. Key frames of E15, E16 and E29–E32 still classify through to one out and pause. 128 unit tests pass. Not yet tested live.

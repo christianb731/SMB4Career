@@ -23,11 +23,15 @@ def plan(cfg, folder):
     for step in menu:
         if step["buttons"][0] not in {"A", "LEFT", "RIGHT"}:
             raise ValueError("Unreviewed menu button")
-    # Wait for a name card AND one out. A walk, substitution or missed
-    # identification requires review. Never send a blind pause or a swing.
+    # Wait for the first batter's HUD with no outs, the next batter's card AND
+    # one out. The templates read layout, not player identity: the HUD side
+    # follows batter handedness (a left-handed batter puts it on the left), and
+    # a switch hitter changes side with the opposing pitcher. A walk,
+    # substitution or missed identification requires review. Never send a
+    # blind pause or a swing.
     play = [wait("loading", "nemesis-moose-load"),
-            wait("batting", ["yatter-left", "yatter-right"], 60),
-            wait("batting", "jock-up-next", 60),
+            wait("batting", ["lhb-no-outs", "rhb-no-outs"], 60),
+            wait("batting", "up-to-bat", 60),
             wait("batting", "nemesis-one-out", 20),
             press("batting", "nemesis-one-out", "BACK", "pause", 700),
             wait("pause", "resume-offline", 5)]
