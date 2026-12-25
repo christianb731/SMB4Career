@@ -84,3 +84,7 @@ Session `2fe08db7be68419a8efdc1c861f308cd`, E17 build, 2880×1800. The paired ar
 ## E20 · 25 December 2026 UTC
 
 Session `c45e87ab201d4325aa16948a8c921d67`, same build. Fresh automatic trial interrupted at 41.923 s while waiting for READY. No key sent. The host logged KeyboardInterrupt, which can also represent SIGTERM. Source unknown. Both reports generated. The host exited and doctor still saw SMB4 running. No automatic restart, game close or post-exit save comparison. H17 inconclusive. Recheck process and backup before another authorized launch.
+
+## E21 · 25 December 2026 UTC
+
+Session `55998cdf064342e7a6e231a3874c5061`, E17 build, 2880×1800. E20 process absent and saves matched before launch. The unattended keyboard route reached the game intro without recovery. All 13 inputs recorded dispatch and release. The private review linked eight ordered stages across 69 frames, including offline Exhibition (70), away ready (78), Apple Field intermediate selection (82), Sakura Hills Day/Fair (84), lineup (86), confirmation (88) and Nemesis at Moose loading (90). Frame 104 shows the team intro. The wait for Yatter ended with KeyboardInterrupt at 174.670 s. The bridge exited while the game process remained visible. Host OOM counter unchanged. As in E20, the log cannot distinguish termination signals. Both reports generated. H17 incomplete, with no observed PA, pause or control transfer.

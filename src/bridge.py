@@ -185,12 +185,15 @@ def host(args, *, unattended=False):
             return 2
     if not unattended and input("Authorize the SMB4-only bridge for this session? [yes/no] ") != "yes":
         return 2
-    def interrupt(signum, frame):
-        raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, interrupt)
+    signal.signal(signal.SIGINT, interrupt)
     driver = Automation(args.launch,args.pad,args.record_device,Channel,report,
                         ready=args.ready or args.smoke, smoke=args.smoke)
     return desktop.main(automation=driver, unattended=unattended)
+
+
+def interrupt(signum, frame):
+    raise KeyboardInterrupt(signal.Signals(signum).name)
 
 
 def main():

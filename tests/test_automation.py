@@ -2,6 +2,7 @@
 
 import io
 import json
+import signal
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,6 +23,12 @@ class Clock:
 
 
 class BridgeTests(unittest.TestCase):
+    def test_interruption_names_signal(self):
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            with self.subTest(signal=sig):
+                with self.assertRaisesRegex(KeyboardInterrupt, f"^{sig.name}$"):
+                    bridge.interrupt(sig, None)
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
