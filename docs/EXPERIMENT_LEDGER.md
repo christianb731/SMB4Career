@@ -412,3 +412,7 @@ Running tally E33–E80 (48 unattended runs): 37 passes (11 with a right-handed 
 ## E81 · 25 December 2026 UTC
 
 Session `e6a5ca62643c4d83b6bead207a1c9e51`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Rhiannon Cannon started. `lhb-no-outs` matched at 174 s (0.995, frame 106) and `up-to-bat` at 197 s (0.988, frame 119). The `nemesis-one-out` wait timed out at 221 s. Frame 131 shows a walk: the pitcher card reads 0.0 IP and BB, the infield is at double-play depth and there are 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E82 · 25 December 2026 UTC
+
+Session `8a690e45d495497fb6590626ecf6634d`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Sancha Silvio started: `lhb-no-outs` matched at 175 s (0.999, frame 106), `up-to-bat` at 194 s (0.987, frame 117) and `nemesis-one-out` at 201 s (0.997, frame 121, mid-pitch). BACK was sent at 206 s, and `resume-offline` matched on 123 (0.991) and was confirmed on 124 (0.992). Visual review by Claude: Yatter with the HUD on the left, the Sports card, then Sports batting with one out and two pause frames showing OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
