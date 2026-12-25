@@ -257,3 +257,7 @@ Session `68f5608a5582487083dd35e0f273dc9d`, E17 build, 2880×1800. Overnight, wi
 ## E47 · 25 December 2026 UTC
 
 Session `a9e7710b9f9144e4ac91f5cb98f27a5d`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Sancha Silvio started: `lhb-no-outs` matched at 172 s (0.999, frame 106), `up-to-bat` at 192 s (0.997, frame 118) and `nemesis-one-out` at 199 s (0.997, frame 122). BACK was sent at 205 s, and `resume-offline` matched on 124 (0.995) and was confirmed on 125 (0.99). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E48 · 25 December 2026 UTC
+
+Session `4440f5f693fb4cc6bfe98f42f668279b`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Joeffrey Rockman started. `rhb-no-outs` matched at 171 s (1.0, frame 105) and `up-to-bat` at 193 s (0.987, frame 117). The `nemesis-one-out` wait timed out at 216 s. Frame 129 shows a walk: a Good Eye badge, the pitcher card reading 0.0 IP and BB, the infield at double-play depth and 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
