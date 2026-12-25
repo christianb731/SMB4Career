@@ -494,3 +494,17 @@ Session `003e512cc97442188c705e4fae866354`, E17 build, 2880×1800. Overnight, wi
 Session `6da6c441af5842acac07df0b003b5f20`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Rhiannon Cannon started: `lhb-no-outs` matched at 176 s (0.999, frame 108), `up-to-bat` at 198 s (0.989, frame 120) and `nemesis-one-out` at 205 s (1.0, frame 124). BACK was sent at 211 s, and `resume-offline` matched on 126 (0.994) and was confirmed on 127 (0.994). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
 
 Running tally E33–E99 (67 unattended runs): 53 passes (14 with a right-handed first batter), 12 correct reach-base stops, 1 correct injury-dialog stop (E71) and 1 template miss (E42, fixed by C02). Since C02 (E43–E99): 57 runs, 45 passes and no template misses.
+
+## E100 · 25 December 2026 UTC
+
+Session `c26ab3168d44442580d42461240b52c5`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Rhiannon Cannon started: `lhb-no-outs` matched at 174 s (0.998, frame 105), `up-to-bat` at 195 s (0.987, frame 117) and `nemesis-one-out` at 203 s (0.998, frame 121, mid-pitch). BACK was sent at 208 s, and `resume-offline` matched on 123 (0.994) and was confirmed on 124 (0.998). Visual review by Claude: Yatter with the HUD on the left, the Sports card, then Sports batting with one out and two pause frames showing OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+### Overnight batch summary (E33–E100, handedness templates)
+
+There were 68 unattended runs:
+- **54 passes**, 14 of them with a right-handed first batter.
+- **12 correct stops after the first batter reached base**: E33, E34, E43, E48, E52, E56, E67, E69, E77, E81, E84 and E86.
+- **1 correct stop on an opposing-pitcher injury dialog**: E71.
+- **1 template miss**: E42, where a trait banner hid one HUD region. C02 fixed it, and E45 and E46 confirmed the fix live.
+
+Since C02 (E43–E100) there were 58 runs, 46 passes and no template misses. Every run had no input failures, no recovery, no ONLINE indicator, saves matching the backup and an unchanged OOM counter. The remaining stop causes come from game randomness inherent to a fixture that never swings. Batch stopped at E100 by Claude: further identical runs add little evidence.
