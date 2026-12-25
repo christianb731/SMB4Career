@@ -278,3 +278,7 @@ There were 18 unattended runs with the C01/C02 layout templates:
 - **1 template miss**, E42. The trait banner hid one region on the only full-HUD frame. C02 fixed it, and the same banner case then passed live in E45 (left-handed) and E46 (right-handed).
 
 All 18 runs had no input failures, no recovery, no ONLINE indicator, saves matching the backup and an unchanged OOM counter. Every passing run's log, sheet and smoke review agree.
+
+## E51 · 25 December 2026 UTC
+
+Session `cfc3bb27afe14542aeaf0f74ee91ecb8`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Sancha Silvio started. `lhb-no-outs` matched at 176 s (0.999, frame 104), with the Outside Pitch banner crossing the batter panel. `up-to-bat` matched at 198 s (0.996, frame 116) and `nemesis-one-out` at 205 s (1.0, frame 120). BACK was sent at 210 s, and `resume-offline` matched on 122 (0.993) and was confirmed on 123 (0.994). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
