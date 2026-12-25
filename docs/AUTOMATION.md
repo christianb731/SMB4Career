@@ -27,3 +27,15 @@ For stepwise discovery use `python3 -m src.bridge host --launch`. Add `--ready` 
 5. Run the [B01 session card](../experiments/BASELINE.md), verify final ruling and next batter, pause and capture. Check results, request close only when appropriate, confirm exit then finish. Review with `python3 -m src.bridge_report SESSION`. Preserve failures in the ledger. Use `python3 -m src.smoke_review SESSION` for the separate visual smoke review. Verify the first out and the next batter independently. The B01 event coverage report still requires player observations.
 
 Targeted XSendEvent keyboard input opened Exhibition and paused the game in E15. Real key-down duration included process and focus checks. Do not use these timings for swings. Optional virtual pad mode needs authorized uinput access and a dedicated session. This machine has libevdev.so.2 but lacks python-evdev. Live gamepad discovery remains unverified. Use --pad only with no competing consumers or desktop bindings. Never run as root. Recording requires python-evdev and explicit device selection. See [input and replay](GAME_INPUT.md).
+
+## Direct desktop start for Codex
+
+With the operator's authorization for offline Exhibition, run the exact approved command from this checkout in the desktop execution context.
+
+```sh
+python3 -m src.bridge auto-smoke
+```
+
+This starts one keyboard smoke run immediately. Keep Steam running in Offline Mode, SMB4 closed and the game focused after launch. The desktop probe must see the actual host processes and display. The normal guarded host retains its interactive questions. This dedicated command verifies the Steam offline preference and latest logged connection state, checks a unique local launch profile and installation inventory, then repeats the checks under the existing exclusive guard with the pinned build and save backup. Steam records can be stale. Confirm the in-game OFFLINE label from the saved frames. The route stops on a recognized online indicator or unexpected selection. Private templates require the calibrated 16:9 layout. A different aspect ratio needs independent calibration before replay.
+
+Monitor the private action log until the automatic route finishes or stops. The host stays available for evidence review. Use the usual close, status and finish procedure. Emergency stop is `python3 -m src.bridge stop`. The command prefix can be saved in Codex permissions for future runs. This starts a single session on demand and installs no login service.

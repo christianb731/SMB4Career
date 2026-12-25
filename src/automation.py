@@ -77,6 +77,7 @@ def validate_action(req, nested=False):
 
 class Automation:
     def __init__(self, launch, pad, record_device, channel_factory, probe, *, ready=False, smoke=False):
+        self.offline_root = None
         self.autostart = launch
         self.ready = ready
         self.smoke = smoke
@@ -197,6 +198,9 @@ class Automation:
             raise RuntimeError("Launch already requested or game status unsafe")
         if self.pad and not self.device:
             self.connect()
+        if self.offline_root:
+            from .unattended import offline
+            offline(self.offline_root)
         self.launched = True
         self.launcher = subprocess.Popen(["steam","-applaunch",pf.APP],stdin=subprocess.DEVNULL,
                                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -301,6 +305,9 @@ class Automation:
             if op=="recover":
                 row["recovery_attempts"] = 1
             self.focus()
+            if self.offline_root:
+                from .unattended import offline
+                offline(self.offline_root)
             row["dispatch"] = "attempted"
             pressed = time.monotonic()
             try:

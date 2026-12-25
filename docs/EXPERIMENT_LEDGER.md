@@ -66,3 +66,7 @@ The live discovery used 112 screenshots and 72 visual snapshots. The offline rev
 ## R08 · 24 December 2026
 
 **E16** · [Replay and recovery](EXHIBITION_ACCEPTANCE.md#e16--single-command-replay-and-recovery) · Session `040fda69ee6a4966bfec412e73afb327`, build 17068112, executable 1.0.67709.0, E12 digest. H16 failed on the original route. The keyboard script reached the match autonomously with the expected fixture. Sancha Silvio started and Yatter batted from the other side. Wait `ad74d813a2d04752a39da0e68666c8de` timed out. A separate agent-issued recovery sequence paused on the next batter at 0–0 with one out. The original action records and visual evidence remain separate. Normal close and backup equality verified. Recognition was revised for both stances and the variable card background. The revised wait logic matched both saved runs offline. H17 requires independent live replay. Do not repeat the pitcher-specific wait or declare an unattended pass from these recordings.
+
+## E17 · 25 December 2026 UTC
+
+Session `97114a3ddc864a22ac78ee6a8706492b` exercised the dedicated desktop auto-smoke command. The guarded host launched without terminal input. The READY wait timed out before any gameplay key dispatch. Frame 42 showed READY at 2880×1800 and offline inspection reported aspect_mismatch against the 2560×1440 templates. The game closed normally and the backup hashes matched. Both reports generated. H17 remains inconclusive. Verify the calibrated display layout before another run. No ownership evidence.

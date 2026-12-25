@@ -154,7 +154,7 @@ def diagnose():
     return result
 
 
-def host(args):
+def host(args, *, unattended=False):
     from .automation import Automation
     if (args.ready or args.smoke) and not args.launch:
         raise ValueError("--ready and --smoke require --launch")
@@ -163,7 +163,7 @@ def host(args):
     report = diagnose()
     print(json.dumps(report,indent=2),flush=True)
     publish(root()/"desktop-probe.json",dict(utc=pf.now().isoformat(),**report))
-    if report["host_process_check"] != "not_seen" or not sys.stdin.isatty():
+    if report["host_process_check"] != "not_seen" or (not unattended and not sys.stdin.isatty()):
         raise RuntimeError("Start in a desktop terminal with SMB4 closed")
     if not report["display"]["ready"]:
         raise RuntimeError("Desktop probe failed. See display error above.")
@@ -183,18 +183,20 @@ def host(args):
     if args.record_device is not None:
         if input(f"Allow explicit short recordings of gamepad event{args.record_device} only? [yes/no] ")!="yes":
             return 2
-    if input("Authorize the SMB4-only bridge for this session? [yes/no] ") != "yes":
+    if not unattended and input("Authorize the SMB4-only bridge for this session? [yes/no] ") != "yes":
         return 2
     def interrupt(signum, frame):
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, interrupt)
-    return desktop.main(automation=Automation(args.launch,args.pad,args.record_device,Channel,report,
-                                              ready=args.ready or args.smoke, smoke=args.smoke))
+    driver = Automation(args.launch,args.pad,args.record_device,Channel,report,
+                        ready=args.ready or args.smoke, smoke=args.smoke)
+    return desktop.main(automation=driver, unattended=unattended)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd",required=True)
+    sub.add_parser("auto-smoke", help="authorized offline keyboard Exhibition without terminal prompts")
     h = sub.add_parser("host")
     h.add_argument("--launch",action="store_true")
     h.add_argument("--ready",action="store_true",help="press A once at the reviewed EA READY prompt")
@@ -208,6 +210,9 @@ def main():
     sub.add_parser("run").add_argument("file",type=Path)
     args = p.parse_args()
     try:
+        if args.cmd=="auto-smoke":
+            return host(argparse.Namespace(launch=True, ready=True, smoke=True, pad=False,
+                                           record_device=None), unattended=True)
         if args.cmd=="host":
             return host(args)
         if args.cmd=="doctor":

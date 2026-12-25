@@ -237,7 +237,7 @@ def restore(key):
     return {"verified_staging": str(staging/"data"), "files": len(files)}
 
 
-def blockers(env, experiment, report):
+def blockers(env, experiment, report, *, automatic=False):
     errors = list(report["errors"])
     if experiment.get("mode") != "offline_exhibition" or not experiment.get("experiments"):
         errors.append("Load a nonempty offline_exhibition batch")
@@ -257,17 +257,18 @@ def blockers(env, experiment, report):
         errors.append("Game running or host process visibility unavailable")
     if report.get("unexpected_files"):
         errors.append("Unexpected installation entries. Review unexpected_files.")
-    att = env.get("attestation", {})
-    if not isinstance(att, dict):
-        raise ValueError("Invalid attestation")
-    for key in ("offline", "clean_install_and_launch_options", "game_closed", "no_other_worker"):
-        if att.get(key) is not True:
-            errors.append(f"Missing session confirmation of {key}")
-    try:
-        if not 0 <= (now() - datetime.fromisoformat(att.get("checked_at_utc"))).total_seconds() <= 900:
-            raise ValueError
-    except (TypeError, ValueError):
-        errors.append("checked_at_utc must be timezone-aware and within the last 15 minutes")
+    if not automatic:
+        att = env.get("attestation", {})
+        if not isinstance(att, dict):
+            raise ValueError("Invalid attestation")
+        for key in ("offline", "clean_install_and_launch_options", "game_closed", "no_other_worker"):
+            if att.get(key) is not True:
+                errors.append(f"Missing session confirmation of {key}")
+        try:
+            if not 0 <= (now() - datetime.fromisoformat(att.get("checked_at_utc"))).total_seconds() <= 900:
+                raise ValueError
+        except (TypeError, ValueError):
+            errors.append("checked_at_utc must be timezone-aware and within the last 15 minutes")
     if report["save_dir"]:
         try:
             if verified(env.get("backup_id")) != hashes(Path(report["save_dir"])):
@@ -303,12 +304,17 @@ def log(record):
 
 
 @contextmanager
-def live_guard(environment_path: Path, experiment_config: dict):
+def live_guard(environment_path: Path, experiment_config: dict, *, smoke_root=None):
     with exclusive():
         try:
             env = load(environment_path)
             report = inventory(env)
-            report["blockers"] = blockers(env, experiment_config, report)
+            if smoke_root is not None:
+                from .unattended import check
+                if not env.get("automatic_smoke") or check(env, report) != smoke_root:
+                    raise ValueError("Automatic desktop checks changed")
+                report["verification"] = "automatic_offline_keyboard"
+            report["blockers"] = blockers(env, experiment_config, report, automatic=smoke_root is not None)
             log({"action": "check", "report": report, "experiment": experiment_config})
         except (ValueError, OSError, TypeError) as exc:
             raise RuntimeError(f"Preflight initialization failed ({exc})") from exc

@@ -94,7 +94,8 @@ def run(cfg, folder, source=None, env=pf.DEFAULT_ENV, automation=None):
                  rejected=row if isinstance(row,dict) else None, last_observed=timeline.prev)
             timeline.prev = None
         try:
-            guard = pf.live_guard(env,cfg) if live else nullcontext({})
+            smoke_root = getattr(automation, "offline_root", None)
+            guard = pf.live_guard(env,cfg,smoke_root=smoke_root) if live else nullcontext({})
             with guard as report:
                 if live:
                     observer = Observer(cfg)
