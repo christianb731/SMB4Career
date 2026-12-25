@@ -126,3 +126,13 @@ Templates afterwards. These are private; the old files are kept with a `.retired
 ## E26 · 25 December 2026 UTC
 
 Session `eca66fcfe3d347a4aeab443b3c167489`, E17 build, 2880×1800. Fifth detached run, with the operator hands off. Every menu input went through without recovery. `yatter-right` matched at 171 s (0.992) against a fourth starter, Rhiannon Cannon, and `jock-up-next` matched at 189 s (0.994). The `nemesis-one-out` wait timed out at 211 s (0.805). Frame 131: Yatter walked. The pitcher card reads 0.0 IP and BB, there's a runner on first with the infield at double-play depth, and the scoreboard shows 0 outs. The route stopped correctly. The no-swing fixture allows a walk, which the route treats as incomplete by design. The new one-out template was not tested, because there was no out. Graceful close, process exit and finish verified. Saves matched the backup. Both reports generated. H17 incomplete. Rerun unchanged: no fix is needed for a walk.
+
+## E27 · 25 December 2026 UTC
+
+Session `d65ead6b7a944ed5be4bf2bd0857ab52`, E17 build, 2880×1800. Sixth detached run, with the operator hands off. Every menu input went through without recovery. `yatter-right` matched at 174 s (0.999) and `jock-up-next` at 198 s (1.0). The new `nemesis-one-out` matched live at 205 s (0.997, frame 128), its first live test. BACK was sent and released (686 ms dispatch interval, which includes verification). The pause confirmation then timed out at 220 s with a best of `resume-offline` 0.949 (frame 136).
+
+Visual review by Claude: frames 130–137 show the pause menu with RESUME highlighted, the scoreboard reading 1-0 and 1 OUT, and OFFLINE. Region errors on the E18-taught pause template: 0.0, 0.012, 0.008, and 0.051 on the OFFLINE label, which sits over the dimmed, see-through game view and so picks up the stadium.
+
+Every visual acceptance criterion was met: Yatter's at-bat ended in an out, Sports came next with one out, BACK was sent and released, there were more than two separate pause frames, and nothing was recovered. But the route's own pause verification failed, so E27 does not count as an unattended pass. Graceful close from pause, process exit and finish verified. Saves matched the backup. Both reports generated, with only `resume-offline` missing.
+
+Afterwards, `resume-offline` was taught again on E27 frame 133 (Sakura Hills) with the same narrowed regions, keeping the OFFLINE region. It matches E27 pause frames 130–137 (0.990–1.0, seven separate from the training frame) and no batting frames. E18 Swagger pauses now score 0.948, which is acceptable because Sakura Hills is the fixed fixture. The previous files are kept with a `.retired` suffix. H17 incomplete until a run verifies its own pause.
