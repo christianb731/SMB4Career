@@ -28,4 +28,4 @@ The Codex role files in `agents/*.toml` have Claude Code twins in `.claude/agent
 
 ## Resume work and prepare Codex to continue
 
-Follow [the checkpoint procedure](docs/CLAUDE_CONTINUITY.md). Read `artifacts/private/continuity/current.md` before continuing an authorized task. As Claude Code, check available usage and context at startup, every five minutes during active work, at milestones and before long operations. Keep the note ready for Codex, including when readings are unavailable. Apply the shared 20% preparation and 10% stop thresholds and respond immediately to limit warnings. Verify the saved note before stopping.
+Follow [the checkpoint procedure](docs/CLAUDE_CONTINUITY.md). Read `artifacts/private/continuity/current.md` before continuing an authorized task. As Claude Code, check available usage and context at startup, every five minutes during active work, at milestones and before long operations. Keep the note ready for Codex, including when readings are unavailable. At 10% remaining or less, write and verify the handoff for Codex, then stop safely.

@@ -4,7 +4,7 @@ The active project agent maintains a private progress note. Codex writes for Cla
 
 ## When to save
 
-Apply these rules throughout each task without waiting for a reminder. The percentages below are project thresholds for **remaining** capacity. They are independent of the provider's own warning settings.
+Apply these rules throughout each task without waiting for a reminder. Routine progress notes keep the handoff ready to write when capacity runs low.
 
 | Signal | Required action |
 | --- | --- |
@@ -12,8 +12,8 @@ Apply these rules throughout each task without waiting for a reminder. The perce
 | Starting a task | Read the previous note. Save the current goal, constraints, starting revision and first check. |
 | A test finishes, a hypothesis fails, or a meaningful edit is complete | Refresh the note with the result and the next precise action. |
 | A long operation is about to start | Save the command, expected result, safe stopping condition and where progress can be checked. |
-| Any reported allowance or context window reaches 20% remaining | Finish the smallest safe step, verify it, and save the current state before accepting more work. |
-| 10% remaining, a limit warning, or imminent context compression | Write the minimum recovery note immediately. Stop further work once the note is verified. |
+| Any reported allowance or context window has 10% remaining or less | Write the handoff for the other agent immediately. Verify it and stop safely. |
+| A limit warning appears | Recheck capacity. If a cutoff or context compression is imminent, save the minimum recovery note immediately. |
 | Usage figures unavailable | Record unknown and save at each boundary and every five minutes during active work. Check elapsed time between operations and save before a blocking command. |
 
 Check the readings exposed by the active client at every row above. Record the UTC check time, writing agent, intended recipient, reported remaining allowance, context remaining and any warning. Mark each missing reading unknown. Never estimate account usage from elapsed time. Workers send warnings and partial results to the main agent immediately. At a stop threshold, preserve live ownership and avoid starting new actions. In interactive Claude Code, the operator can inspect subscription usage with `/usage` and context consumption with `/context`. When several windows are visible, use the least remaining percentage. Treat unavailable readings as unknown. These instructions depend on an active agent receiving a turn. A Markdown file cannot poll the account, wake an idle process or launch either client. Regular saves protect progress if a limit arrives without warning.
