@@ -420,3 +420,7 @@ Session `8a690e45d495497fb6590626ecf6634d`, E17 build, 2880×1800. Overnight, wi
 ## E83 · 25 December 2026 UTC
 
 Session `fdeddc3bcac7496f9b9d491da7178354`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Raul Strikes started: `lhb-no-outs` matched at 171 s (0.999, frame 105), `up-to-bat` at 194 s (0.996, frame 118) and `nemesis-one-out` at 202 s (1.0, frame 122). BACK was sent at 207 s, and `resume-offline` matched on 124 (0.993) and was confirmed on 125 (0.994). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E84 · 25 December 2026 UTC
+
+Session `468593911fa14778b3281199de6b4dae`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Sancha Silvio started. `lhb-no-outs` matched at 171 s (0.999, frame 106) and `up-to-bat` at 197 s (0.986, frame 121). The `nemesis-one-out` wait timed out at 220 s. Frame 133 shows a walk: the pitcher card reads 0.0 IP and BB, the infield is at double-play depth and there are 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
