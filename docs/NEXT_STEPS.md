@@ -1,5 +1,5 @@
 # Next session
-Start with the [24 December automation handoff](HANDOFF.md). Run the independent keyboard replay before the broader research batch below.
+Start with the [24 December automation notes](AUTOMATION_RESUME.md). Run the independent keyboard replay before the broader research batch below.
 
 **Current priority** — Review [E15 and E16](EXHIBITION_ACCEPTANCE.md) and validate the [single-command keyboard replay](AUTOMATION.md) on another offline Exhibition. E16 timed out when the starting pitcher changed. The revised detector recognizes both saved batting layouts. Require a fresh independent match without recovery. Keep automation separate from the original Moose–Sirloins B01 and leave player-lock changes disabled.
 

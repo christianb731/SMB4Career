@@ -14,7 +14,7 @@
 | E07 | 24 December 2026, R01. Standalone readiness check with local pins and private batch | Exit 2. Host process visibility unavailable. Offline, clean installation and launch options, game closure, exclusive access and fresh timestamp unconfirmed. | Blocked before launch. No live session. Use the desktop check with the operator present. |
 | E08 | 24 December 2026 20:36:56 UTC, R02; build 17068112, executable 1.0.67709.0 | Desktop guard passed; preflight blockers empty. Session `1e2ae369a2794525822a29b1ef9e3450`. Host heartbeat started; initial sample had no joystick slots. No game observation yet. | Guard status only; no live gameplay evidence. Await operator captures. |
 | B01–B05 | [First batch](../experiments/BASELINE.md) | Unrun. No screenshots or match IDs | Awaiting operator captures |
-| A–D and validation | [Transfer plan](CONTROL_TRANSITIONS.md) | Unrun, zero verified handoffs | Closed pending tracking, mechanism and boundary |
+| A–D and validation | [Transfer plan](CONTROL_TRANSITIONS.md) | Unrun, zero verified control transfers | Closed pending tracking, mechanism and boundary |
 
 Local evidence is under `artifacts/private/`. Review preflight.jsonl, last-fixture.txt, last-check.txt and sessions/<id>/{session.json,events.jsonl,events.csv,summary.txt}. No account material should be shared. The Windows upstream regression suite and the other two projects’ tests were not run. A fixture expected to return 1 is never counted as a game success.
 
@@ -37,7 +37,7 @@ E09 checked visual access during E08. The active R02 runner continued to emit he
 
 ## R04 · 24 December 2026
 
-E10. 33 baseline tests passed before bridge work. Agent desktop socket connections failed with EPERM. E08 closed. Added guarded host, local CLI, capture, recognition, input, trace and review tooling. 80 tests passed at the interim checkpoint including mocks. No live bridge acceptance result. Resume from [automation handoff](AUTOMATION.md).
+E10. 33 baseline tests passed before bridge work. Agent desktop socket connections failed with EPERM. E08 closed. Added guarded host, local CLI, capture, recognition, input, trace and review tooling. 80 tests passed at the interim checkpoint including mocks. No live bridge acceptance result. Resume from [automation notes](AUTOMATION.md).
 
 ## R05 · 24 December 2026
 
@@ -55,7 +55,7 @@ Build 17068112, file version 1.0.67709.0, same executable SHA-256 as E12. Both l
 - **E13** · `9d35fa9c118f45b0a2e83cc39ec01f58`. Test whether the E12 template generalizes across launches and whether READY responds to one Return. Animated frames 25–26 failed the title match as intended. Frame 27 scored 1.0, independently confirmed by Terra. The pre-input capture and the error capture failed at import and wmctrl respectively. Their old errors combine command failure and timeout. Action `a246e679c3f045b1956a433f928a2ed8` took 20.73 s and sent nothing. Steam stopped tracking the game at 16:20:40 local. No focus change or close request by the bridge. Both E12 and E13 coincided with missing overlay frames and widespread desktop stalls. Immediately after E13, Linux memory pressure full avg60 was 44.70%, with roughly 45 MiB free swap. The host lifetime OOM count was 2 with no baseline or victim identity. Memory exhaustion is plausible, cause unresolved. The Steam GPU process message was from its browser. Guard finished. Retry with more available RAM and periodic pressure and game RSS samples.
 - **E14** · `d6cbbf55e4f04c979617cb0fb636879d`. Test startup under reduced host load. 43 samples, minimum available RAM 5,156,808 KiB, peak sampled game RSS 3,947,856 KiB, full avg10 peaked at 0%, OOM counter unchanged. Captures 28 and 29 matched READY. Action `41f46263366344caa30da4cc225b5e7d` sent and released Return. Frame 30 showed a load message alongside READY, 31 showed loading, 32–33 an intro and 34–35 the main menu with PLAY selected. Startup can progress without input, so receipt remains unresolved. Terra confirmed **ONLINE** on both menu frames and Steam logged a connected state during this run, overriding the startup declaration. No Play or Exhibition input. Calibrated a private blocking template on frame 34, confirmed on 35 and before graceful close on 36. Exit verified and guard finished. Save snapshot still matched. Retry only after Steam enters Offline Mode and review the game indicator before Play.
 
-The READY classifier now abstains on the mixed load prompt. A recognized online indicator blocks navigation even if a menu matches. No live PA, pause or handoff evidence in these sessions.
+The READY classifier now abstains on the mixed load prompt. A recognized online indicator blocks navigation even if a menu matches. No live PA, pause or control transfer evidence in these sessions.
 
 ## R07 · 24 December 2026
 

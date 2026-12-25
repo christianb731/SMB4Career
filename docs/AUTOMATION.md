@@ -1,4 +1,4 @@
-# Automation handoff · 24 December 2026
+# Automation notes · 24 December 2026
 
 **E15 reached pause after the first out in a live, agent-directed Exhibition.** See [evidence and limits](EXHIBITION_ACCEPTANCE.md). E16 reproduced autonomous navigation and needed an agent recovery after a batting recognition timeout. The revised replay needs independent live validation. Never run the old desktop recorder alongside this host.
 

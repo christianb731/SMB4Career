@@ -1,6 +1,6 @@
 # Native control evidence
 
-Desk review, 2026-12-24. No live trials. Confidence below concerns the stated observation within its original scope. The objective is continuous play in one offline Exhibition on Steam build 17068112. A reused save ID, changed prompt, new camera or unresponsive device cannot establish a handoff.
+Desk review, 2026-12-24. No live trials. Confidence below concerns the stated observation within its original scope. The objective is continuous play in one offline Exhibition on Steam build 17068112. A reused save ID, changed prompt, new camera or unresponsive device cannot establish a control transfer.
 
 ## What the sources establish
 

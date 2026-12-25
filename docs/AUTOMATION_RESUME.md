@@ -1,10 +1,10 @@
-# SMB4 automation handoff · 24 December 2026
+# SMB4 automation notes · 24 December 2026
 
 **Next milestone — E17 / H17.** Validate one uninterrupted, unattended keyboard replay from launch through the first out and a confirmed pause on the next batter. Leave player-lock work on hold. No ownership transfers have been demonstrated.
 
 ## Current state
 
-- The last bridge was inactive at handoff. Both completed offline runs exited normally and the save hashes matched the backup. The working tree contains uncommitted bridge changes and new files. Preserve them and the ignored private templates. The last test run passed 111 tests and `git diff --check` was clean.
+- The last bridge was inactive at last review. Both completed offline runs exited normally and the save hashes matched the backup. The working tree contains uncommitted bridge changes and new files. Preserve them and the ignored private templates. The last test run passed 111 tests and `git diff --check` was clean.
 - E15 `814928571fe245dc817dfc6142a13a53` reached pause with agent guidance at 2–2 on Jock Sports. E16 `040fda69ee6a4966bfec412e73afb327` navigated autonomously but timed out on the first batter. An agent recovery paused at 0–0 on Sports. Neither run qualifies as unattended acceptance.
 - Sancha Silvio replaced Joeffrey Rockman as the starter. Switch hitter Javy Yatter and the HUD moved sides. The revised wait accepts either Yatter layout, the Sports detector avoids a translucent background, and future waits log intermediate frames. The changes were checked against saved captures only. Do not repeat the original pitcher-specific wait.
 

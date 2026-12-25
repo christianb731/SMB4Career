@@ -1,6 +1,6 @@
 # Transition gate and validation plan
 
-**Closed.** No validated live identity stream or supported mechanism to release and reacquire batting. No modification implemented. Handoff experiments below have never run.
+**Closed.** No validated live identity stream or supported mechanism to release and reacquire batting. No modification implemented. Control transfer experiments below have never run.
 
 | Candidate | Why inspect | Hazard or veto |
 |---|---|---|
@@ -27,9 +27,9 @@ D. Only if A–C work and player identity is reliable, match the upcoming GUID a
 | Window | Expected evidence |
 |---|---|
 | A, B and repeated C | Correct role with no lost or residual human control, frozen CPU, duplicate input or cumulative drift |
-| Strikeout, walk, home run, double play | Final ruling before handoff, correct runner, run credit, outs and batter |
+| Strikeout, walk, home run, double play | Final ruling before control transfer, correct runner, run credit, outs and batter |
 | Half change, pinch hitter, pitching change | Correct side and refreshed identities with no stale actor |
 | Pause, resume, replay | No duplicate PA or request, camera and input restored |
 | Match restart, process restart | Old scopes closed, new compatibility and identity checks |
 
-Record requested and observed owner separately. A crash, stall, stray or lost input, skipped/duplicate PA, wrong score/order/runner, broken camera/animation, unexpected device behavior or failed restoration is a failure. Enter an error row with experiment, segment, match and PA, preserve screenshots and last valid state, end the experiment and log the build, expected result, actual result and recovery. Never count interrupted or ambiguous segments. Before a viability declaration target at least 20 independently reviewed successful handoffs across three matches with different teams and lineup positions. Current count 0 across 0 live matches.
+Record requested and observed owner separately. A crash, stall, stray or lost input, skipped/duplicate PA, wrong score/order/runner, broken camera/animation, unexpected device behavior or failed restoration is a failure. Enter an error row with experiment, segment, match and PA, preserve screenshots and last valid state, end the experiment and log the build, expected result, actual result and recovery. Never count interrupted or ambiguous segments. Before a viability declaration target at least 20 independently reviewed successful control transfers across three matches with different teams and lineup positions. Current count 0 across 0 live matches.

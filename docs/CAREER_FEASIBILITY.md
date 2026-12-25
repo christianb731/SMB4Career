@@ -2,7 +2,7 @@
 
 **CONDITIONAL GO for one bounded, unmodified Exhibition investigation.** No player-lock implementation is justified yet. The game’s own co-op tips describe changing who bats each at-bat. This is the closest evidence to the desired timing. The outstanding issue is whether any native action can replace that participant with the CPU and later restore the human within the same simulation. A second prerequisite is trustworthy live player identity. No such action or feed was demonstrated.
 
-**Scorecard:** 0 live matches, 0 observed transfers, no screenshots, 0/20 successful handoffs across 0/3 matches. Build and stored player checks succeeded. The guarded live command refused to start collection. No crash, success or gameplay failure can be inferred. See [experiment ledger](EXPERIMENT_LEDGER.md), [compatibility](COMPATIBILITY.md), [source review](EXISTING_RESEARCH.md), [native controls](NATIVE_EVIDENCE.md) and [save review](SAVE_RESEARCH.md).
+**Scorecard:** 0 live matches, 0 observed transfers, no screenshots, 0/20 successful control transfers across 0/3 matches. Build and stored player checks succeeded. The guarded live command refused to start collection. No crash, success or gameplay failure can be inferred. See [experiment ledger](EXPERIMENT_LEDGER.md), [compatibility](COMPATIBILITY.md), [source review](EXISTING_RESEARCH.md), [native controls](NATIVE_EVIDENCE.md) and [save review](SAVE_RESEARCH.md).
 
 ## Core questions
 

@@ -15,6 +15,6 @@ AGENTS.md names Codex models. Use these Claude equivalents for the same roles an
 
 Claude Code runs without the Codex sandbox. That changes nothing about the limits in AGENTS.md: no game launches, desktop input, process injection, memory writes or online modes from an agent session. Live play still goes through the operator's guarded host only.
 
-## Low-usage handoffs
+## Resume work
 
-Follow [the Claude Code handoff guide](docs/CLAUDE_HANDOFF.md) when the orchestrator requests a checkpoint or Claude reports low remaining usage. In a managed run, return the structured checkpoint at the next safe boundary so the orchestrator can persist it and resume the task.
+Follow [the checkpoint procedure](docs/CLAUDE_CONTINUITY.md). Read the latest private checkpoint before continuing an authorized task.
