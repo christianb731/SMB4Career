@@ -237,3 +237,7 @@ The route stopped correctly. Close, exit and finish verified. Saves matched the 
 - One-out frames still go to `nemesis-one-out`, with no new false matches.
 
 Residual risk: when the pitcher starts quickly, the HUD may be visible on only one captured frame. If a run misses that frame, the right response is a shorter capture interval in the bridge, not a looser template.
+
+## E43 · 25 December 2026 UTC
+
+Session `057b459958704a9e925a607853fc031d`, E17 build, 2880×1800. Overnight, with the operator asleep. This was the first run with the C02 six-region HUD templates. Every menu input went through without recovery. Sancha Silvio started. `lhb-no-outs` matched at 172 s (0.999, frame 107) and `up-to-bat` at 195 s (0.994, frame 120). The `nemesis-one-out` wait timed out at 218 s. Frame 132 shows a walk: the pitcher card reads 0.0 IP and BB, the infield is at double-play depth and there are 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged. The banner case from E42 did not recur, so C02 is not yet tested on it live.
