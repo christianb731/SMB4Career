@@ -13,7 +13,16 @@ AGENTS.md names Codex models. Use these Claude equivalents for the same roles an
 | smb4-game-test (visual judgment) | gpt-6.1-terra | sonnet, reading the frame images directly |
 | smb4-routine | gpt-6-luna | haiku |
 
-Claude Code runs without the Codex sandbox. That changes nothing about the limits in AGENTS.md: no game launches, desktop input, process injection, memory writes or online modes from an agent session. Live play still goes through the operator's guarded host only.
+Claude Code runs without the Codex sandbox. That changes nothing about the limits in AGENTS.md: no process injection, memory writes, online modes or desktop input of your own.
+
+### Starting the bridge without the user
+
+The user authorized one exception on 25 December 2026: when the current task is an authorized live smoke run, Claude may start the fixed keyboard Exhibition itself with `python3 -m src.agent_smoke start`. Read [the detached start](docs/AUTOMATION.md#detached-start-for-agents) first.
+
+- Use only this launcher. It runs `src.bridge auto-smoke` in its own session so your tool timeouts, interrupts or exit cannot stop it. Never run `auto-smoke` or `host` directly from the Bash tool. `.claude/settings.json` asks before `host`, `launch`, `activate`, `send`, `run` and `restore`. Use those only when the user approves that specific command.
+- You are the single operator. Start only when no other agent owns the game, the progress note shows no active session and the user hasn't paused the work. The launcher refuses when a run is alive, the bridge marker is active or SMB4 is visible. All launch checks stay in the bridge. Never weaken or skip them.
+- Save the progress note before starting. Watch with `python3 -m src.agent_smoke wait --timeout 540` in the background, or with `status`. Send no bridge commands while the route runs. Then review the frames, clean up with close, status and finish, check the saves and generate both reports, as AUTOMATION.md describes.
+- Stop immediately on any ONLINE indicator, account prompt or unexpected screen: `python3 -m src.bridge stop`. Never retry a failed route without diagnosis, and never start more than one run per diagnosis.
 
 ### Workers
 

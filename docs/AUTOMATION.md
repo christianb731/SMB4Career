@@ -28,6 +28,12 @@ For stepwise discovery use `python3 -m src.bridge host --launch`. Add `--ready` 
 
 Targeted XSendEvent keyboard input opened Exhibition and paused the game in E15. Real key-down duration included process and focus checks. Do not use these timings for swings. Optional virtual pad mode needs authorized uinput access and a dedicated session. This machine has libevdev.so.2 but lacks python-evdev. Live gamepad discovery remains unverified. Use --pad only with no competing consumers or desktop bindings. Never run as root. Recording requires python-evdev and explicit device selection. See [input and replay](GAME_INPUT.md).
 
+## Detached start for agents
+
+`python3 -m src.agent_smoke start` starts the same `src.bridge auto-smoke` run in its own process session, with stdin closed and output in a private `artifacts/private/bridge/agent-smoke-<UTC>.log`. An agent's tool timeout, interrupt or exit can't signal it. Before launching, the command refuses if a previous detached run is still alive, the bridge marker is active or SMB4 is visible. All other checks stay inside `auto-smoke`. `python3 -m src.agent_smoke status` reports the PID, log tail, new session ID and the last few actions without the nonce. `python3 -m src.agent_smoke wait --timeout N` returns when the run exits or after N seconds. Stop with `python3 -m src.bridge stop`. Cleanup and review are unchanged.
+
+E20 and E21 were started from an agent's own command context and both ended in an interrupt signal whose sender is unknown. Detaching removes one candidate source: the agent's shell. Treat that as untested until a detached run either completes or fails some other way.
+
 ## Direct desktop start for Codex
 
 With the operator's authorization for offline Exhibition, run the exact approved command from this checkout in the desktop execution context.

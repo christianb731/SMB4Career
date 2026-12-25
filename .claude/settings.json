@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m src.agent_smoke start)",
+      "Bash(python3 -m src.agent_smoke status*)",
+      "Bash(python3 -m src.agent_smoke wait*)",
+      "Bash(python3 -m src.bridge doctor)",
+      "Bash(python3 -m src.bridge status)",
+      "Bash(python3 -m src.bridge capture)",
+      "Bash(python3 -m src.bridge results)",
+      "Bash(python3 -m src.bridge stop)",
+      "Bash(python3 -m src.bridge release)",
+      "Bash(python3 -m src.bridge close)",
+      "Bash(python3 -m src.bridge finish)",
+      "Bash(python3 -m src.bridge_report *)",
+      "Bash(python3 -m src.smoke_review *)",
+      "Bash(python3 -m src.preflight inventory)",
+      "Bash(python3 -m src.preflight --env config/environment.local.json inventory)",
+      "Bash(python3 -m unittest*)",
+      "Bash(scripts/game-state*)"
+    ],
+    "ask": [
+      "Bash(python3 -m src.bridge auto-smoke*)",
+      "Bash(python3 -m src.bridge host*)",
+      "Bash(python3 -m src.bridge launch*)",
+      "Bash(python3 -m src.bridge activate*)",
+      "Bash(python3 -m src.bridge send*)",
+      "Bash(python3 -m src.bridge run*)",
+      "Bash(python3 -m src.preflight restore*)"
+    ]
+  }
+}
