@@ -76,3 +76,11 @@ Session `97114a3ddc864a22ac78ee6a8706492b` exercised the dedicated desktop auto-
 Session `8510dd87f83f4c24a57df2c78f7396a5`, E17 build, 2880×1800. H17 incomplete. The new 16:10 profile reached PLAY. The automatic prompt change timed out during calibration. A later selection check refused dispatch when character art appeared behind an arrow. Narrowing the regions to team, assignment and OFFLINE indicators allowed agent-directed navigation. Random → Right showed Swagger Center instead of Sakura Hills. After exploratory stadium navigation the match used Swagger Center, Day/Fair, Nemesis at Moose, three innings and DH. Exclude this fixture from Sakura acceptance.
 
 Private evidence includes Yatter (147), OUT #1 (159), Sports (161), one out (165–166), Taters with two outs (170) and a late pause (172–173). Offline checks rejected the one-out label on 148, 150, 154, 170 and 171. Two reports generated. Normal close verified and save hashes matched. No native PA coverage or control evidence. Requested 120 ms directional commands spanned 728–822 ms including verification and release. Test paired arrows to limit repeat exposure. The measured interval includes overhead and does not establish actual key dwell.
+
+## E19 · 25 December 2026 UTC
+
+Session `2fe08db7be68419a8efdc1c861f308cd`, E17 build, 2880×1800. The paired arrow trial reached away assignment but timed out looking for the old cursor position. After reconnect and calibration the Ego cursor moved from the fourth field (75) to the third (77), with values 87/88/70/88 unchanged. Random (81) → Apple Field (83) → Sakura Hills Day/Fair (85) used two separately guarded Rights. No game started. Closed normally, profile matched, reports generated. H17 remains open. Permit one additional Right on the Apple Field selection only and recheck Sakura before advancing.
+
+## E20 · 25 December 2026 UTC
+
+Session `c45e87ab201d4325aa16948a8c921d67`, same build. Fresh automatic trial interrupted at 41.923 s while waiting for READY. No key sent. The host logged KeyboardInterrupt, which can also represent SIGTERM. Source unknown. Both reports generated. The host exited and doctor still saw SMB4 running. No automatic restart, game close or post-exit save comparison. H17 inconclusive. Recheck process and backup before another authorized launch.

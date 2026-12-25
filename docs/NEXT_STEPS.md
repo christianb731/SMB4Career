@@ -1,5 +1,5 @@
 # Next session
-Start with the [24 December automation notes](AUTOMATION_RESUME.md). Run the independent keyboard replay before the broader research batch below.
+Read [E18–E20](EXPERIMENT_LEDGER.md) first. The E20 host stopped during startup. Verify the operator has resumed testing, SMB4 is closed and saves still match before a fresh [auto-smoke](AUTOMATION.md) run. Check 16:10 team focus, the Apple Field intermediate step, Sakura Hills and the stance-specific Yatter HUD. Only the left-side Yatter HUD was calibrated at 16:10 in E18. Preserve any unsupported layout as a failure for review.
 
 **Current priority** — Review [E15 and E16](EXHIBITION_ACCEPTANCE.md) and validate the [single-command keyboard replay](AUTOMATION.md) on another offline Exhibition. E16 timed out when the starting pitcher changed. The revised detector recognizes both saved batting layouts. Require a fresh independent match without recovery. Keep automation separate from the original Moose–Sirloins B01 and leave player-lock changes disabled.
 

@@ -49,4 +49,9 @@ def steps(menu, play):
     if first["after"]["template"] == "play-offline":
         menu = menu[1:]  # Already using keyboard prompts.
     for step in menu + play:
-        yield step
+        result = yield step
+        if (step["template"] == "stadium-focus"
+                and result["after"]["template"] == "apple-day"):
+            # E19. A short Right can land one venue before Sakura Hills.
+            # Recheck Apple before moving and still require Sakura before A.
+            yield press("settings", "apple-day", "RIGHT", "settings", 900)

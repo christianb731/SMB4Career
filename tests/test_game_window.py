@@ -148,6 +148,26 @@ class GameWindowTests(unittest.TestCase):
         self.window.key("Return", False)
         self.assertEqual(self.run_command.call_args.args[-1], "release-held")
 
+    def test_menu_arrow_pairs_verified_events_and_cleans_up_timeout(self):
+        with patch.object(gw, "_x11") as x11, patch.object(gw.time, "sleep") as sleep:
+            gw._verified_key(str(self.folder), "42", "735", "256", "Right", "menu-tap")
+            sleep.assert_called_once_with(.120)
+            self.assertEqual([c.args for c in x11.call_args_list],
+                             [(256, "Right", "down"), (256, "Right", "release-held")])
+        with self.assertRaises(RuntimeError):
+            self.window.menu_arrow("Return")
+
+        def timeout(*args, **kwargs):
+            if args[-1] == "menu-tap":
+                raise TimeoutError()
+            return self.command(*args, **kwargs)
+
+        self.run_command.side_effect = timeout
+        with self.assertRaises(TimeoutError):
+            self.window.menu_arrow("Left")
+        self.assertEqual(self.run_command.call_args.args[-1], "release-held")
+        self.assertFalse(self.window._held)
+
     def test_targeted_actions(self):
         self.active = 0
 

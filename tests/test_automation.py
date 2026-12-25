@@ -294,6 +294,21 @@ class ActionTests(unittest.TestCase):
         self.assertEqual(results[-2]["after"]["state"], "pause")
         self.assertEqual(self.window.key.call_args_list[-2:], [call("Escape", True), call("Escape", False)])
 
+    def test_stadium_extra_step_only_on_apple_and_only_once(self):
+        from src.exhibition import press, steps
+        start = press("settings", "stadium-focus", "RIGHT", "settings", 900)
+        confirm = press("settings", "sakura-day", "A", "lineup", 1800)
+        for label in ("sakura-day", "apple-day", "other"):
+            route = steps([start, confirm], [])
+            next(route)
+            self.assertEqual(route.send({"after": {"template": "play-pad-prompts"}}), start)
+            response = {"after": {"template": label}}
+            action = route.send(response)
+            if label == "apple-day":
+                self.assertEqual(action, press("settings", "apple-day", "RIGHT", "settings", 900))
+                action = route.send(response)
+            self.assertEqual(action, confirm)
+
     def test_smoke_stops_on_online_indicator(self):
         title = ("title", "ea-ready")
         blocked = ("dialog", "blocked-online")

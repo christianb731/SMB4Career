@@ -201,6 +201,22 @@ class Window:
         else:
             self._held.remove(key)
 
+    def menu_arrow(self, key):
+        """Keep the 120 ms smoke tap inside one bounded X11 helper."""
+        if key not in ("Left", "Right") or self._held:
+            raise RuntimeError("Expected a single idle menu arrow")
+        self.check()
+        pid, started, xid = self._identity
+        self._held.add(key)
+        try:
+            _run(*_HELPER, str(self.install_dir), str(pid), started, str(xid), key, "menu-tap")
+        except (RuntimeError, TimeoutError):
+            # A timeout can interrupt the child between down and release.
+            self.key(key, False)
+            raise
+        self._held.remove(key)
+        self.check()
+
     def close_game(self):
         _run("wmctrl", "-i", "-c", hex(self.check()["xid"]))
 
@@ -210,7 +226,16 @@ def _verified_key(directory, pid, started, xid, key, direction):
     _desktop()
     if _process(Path(directory)) != (int(pid), started) or _client(int(pid))[0] != int(xid):
         raise RuntimeError("SMB4 target changed")
-    _x11(int(xid), key, direction)
+    if direction == "menu-tap":
+        if key not in ("Left", "Right"):
+            raise RuntimeError("Only horizontal menu arrows support a tap")
+        _x11(int(xid), key, "down")
+        try:
+            time.sleep(.120)
+        finally:
+            _verified_key(directory, pid, started, xid, key, "release-held")
+    else:
+        _x11(int(xid), key, direction)
 
 
 class _KeyEvent(C.Structure):

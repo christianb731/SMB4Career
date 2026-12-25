@@ -311,12 +311,21 @@ class Automation:
             row["dispatch"] = "attempted"
             pressed = time.monotonic()
             try:
-                self.device.send(req.get("buttons",[]),req.get("axes",{}))
-                row["dispatch"] = "sent"
-                self.sleep(req.get("hold_ms",100)/1000,held=True)
+                if (self.smoke and not self.pad and req.get("buttons") in (["LEFT"], ["RIGHT"])
+                        and req.get("hold_ms") == 120 and not req.get("axes")):
+                    row["paired_arrow"] = True
+                    self.window.menu_arrow(req["buttons"][0].title())
+                    row["dispatch"] = "sent"
+                    row["released"] = True
+                else:
+                    try:
+                        self.device.send(req.get("buttons",[]),req.get("axes",{}))
+                        row["dispatch"] = "sent"
+                        self.sleep(req.get("hold_ms",100)/1000,held=True)
+                    finally:
+                        self.release()
+                        row["released"] = True
             finally:
-                self.release()
-                row["released"] = True
                 row["dispatch_interval_ms"] = round((time.monotonic()-pressed)*1000)
             self.sleep(req.get("delay_ms",300)/1000)
             row["after"] = after = self.wait(req.get("timeout_s",5),req.get("expect"))
