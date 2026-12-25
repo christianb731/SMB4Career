@@ -32,6 +32,16 @@ Targeted XSendEvent keyboard input opened Exhibition and paused the game in E15.
 
 `python3 -m src.agent_smoke start` starts the same `src.bridge auto-smoke` run in its own process session, with stdin closed and output in a private `artifacts/private/bridge/agent-smoke-<UTC>.log`. An agent's tool timeout, interrupt or exit can't signal it. Before launching, the command refuses if a previous detached run is still alive, the bridge marker is active or SMB4 is visible. All other checks stay inside `auto-smoke`. `python3 -m src.agent_smoke status` reports the PID, log tail, new session ID and the last few actions without the nonce. `python3 -m src.agent_smoke wait --timeout N` returns when the run exits or after N seconds. Stop with `python3 -m src.bridge stop`. Cleanup and review are unchanged.
 
+A supervisor process owns the bridge and sends desktop notifications with `notify-send`. Notifications are best effort and never affect the run.
+
+| Notification | When | What the operator does |
+| --- | --- | --- |
+| SMB4 test starting | Before launch | Keep off the mouse and keyboard. E23 showed that moving the mouse switches the menus to mouse mode and stops the route. |
+| Automatic steps finished | The route stopped, by passing or failing; the game stays open for review | Keep hands off while the agent reviews. |
+| Claude may have lost connection | No bridge activity for 10 minutes after the route stopped; repeats every 10 minutes | Run `python3 -m src.bridge stop` from the project root if the agent is gone. |
+| Claude is done with the game | The bridge host exited after finish, stop or a failure | The computer is free. |
+| SMB4 test did not start | The guards refused before any session started | Read the reason. Nothing was launched. |
+
 E20 and E21 were started from an agent's own command context and both ended in an interrupt signal whose sender is unknown. Detaching removes one candidate source: the agent's shell. Treat that as untested until a detached run either completes or fails some other way.
 
 ## Direct desktop start for Codex

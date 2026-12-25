@@ -21,6 +21,7 @@ The user authorized one exception on 25 December 2026: when the current task is 
 
 - Use only this launcher. It runs `src.bridge auto-smoke` in its own session so your tool timeouts, interrupts or exit cannot stop it. Never run `auto-smoke` or `host` directly from the Bash tool. `.claude/settings.json` asks before `host`, `launch`, `activate`, `send`, `run` and `restore`. Use those only when the user approves that specific command.
 - You are the single operator. Start only when no other agent owns the game, the progress note shows no active session and the user hasn't paused the work. The launcher refuses when a run is alive, the bridge marker is active or SMB4 is visible. All launch checks stay in the bridge. Never weaken or skip them.
+- The launcher's supervisor sends the user desktop notifications: hands off at start, automatic steps finished, possible lost connection after 10 quiet minutes, and done when the host exits. Finish cleanup promptly so the user isn't left waiting.
 - Save the progress note before starting. Watch with `python3 -m src.agent_smoke wait --timeout 540` in the background, or with `status`. Send no bridge commands while the route runs. Then review the frames, clean up with close, status and finish, check the saves and generate both reports, as AUTOMATION.md describes.
 - Stop immediately on any ONLINE indicator, account prompt or unexpected screen: `python3 -m src.bridge stop`. Never retry a failed route without diagnosis, and never start more than one run per diagnosis.
 
