@@ -394,3 +394,7 @@ Running tally E33–E76 (44 unattended runs): 34 passes (11 with a right-handed 
 ## E77 · 25 December 2026 UTC
 
 Session `77b857b680004714a03f53638b4aebbb`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Raul Strikes started. `lhb-no-outs` matched at 175 s (0.999, frame 108) and `up-to-bat` at 202 s (0.996, frame 123). The `nemesis-one-out` wait timed out at 225 s. Frame 135 shows a walk: the pitcher card reads 0.0 IP and BB, the infield is at double-play depth and there are 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E78 · 25 December 2026 UTC
+
+Session `cc066266280d4f5eb9b6ed646d24e157`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Rhiannon Cannon started: `lhb-no-outs` matched at 170 s (0.999, frame 105), `up-to-bat` at 197 s (0.992, frame 120) and `nemesis-one-out` at 204 s (1.0, frame 124, mid-pitch). BACK was sent at 209 s, and `resume-offline` matched on 126 (0.992) and was confirmed on 127 (0.993). Visual review by Claude: Yatter with the HUD on the left, the Sports card, then Sports batting with one out and two pause frames showing OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
