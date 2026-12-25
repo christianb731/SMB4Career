@@ -428,3 +428,9 @@ Session `468593911fa14778b3281199de6b4dae`, E17 build, 2880×1800. Overnight, wi
 ## E85 · 25 December 2026 UTC
 
 Session `971de05151d74548b9ea9703ccdf1bb6`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass, the twelfth with a right-handed first batter.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Joeffrey Rockman started: `rhb-no-outs` matched at 172 s (1.0, frame 105), `up-to-bat` at 196 s (0.991, frame 118) and `nemesis-one-out` at 203 s (1.0, frame 122). BACK was sent at 208 s, and `resume-offline` matched on 124 (0.995) and was confirmed on 125 (0.992). Visual review by Claude: right-handed Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E86 · 25 December 2026 UTC
+
+Session `b5fc84ae10374dadbc10f6d411f39fcd`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Raul Strikes started. `lhb-no-outs` matched at 171 s (0.999, frame 105) and `up-to-bat` at 201 s (0.99, frame 121). The `nemesis-one-out` wait timed out at 227 s. Frame 130 shows a walk: the pitcher card reads 0.0 IP and BB, the infield is at double-play depth and there are 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+Running tally E33–E86 (54 unattended runs): 40 passes (12 with a right-handed first batter), 12 correct reach-base stops, 1 correct injury-dialog stop (E71) and 1 template miss (E42, fixed by C02). Since C02 (E43–E86): 44 runs, 32 passes and no template misses.
