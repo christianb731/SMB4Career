@@ -261,3 +261,7 @@ Session `a9e7710b9f9144e4ac91f5cb98f27a5d`, E17 build, 2880×1800. Overnight, wi
 ## E48 · 25 December 2026 UTC
 
 Session `4440f5f693fb4cc6bfe98f42f668279b`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Joeffrey Rockman started. `rhb-no-outs` matched at 171 s (1.0, frame 105) and `up-to-bat` at 193 s (0.987, frame 117). The `nemesis-one-out` wait timed out at 216 s. Frame 129 shows a walk: a Good Eye badge, the pitcher card reading 0.0 IP and BB, the infield at double-play depth and 0 outs. The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E49 · 25 December 2026 UTC
+
+Session `ed34971a46094bf8a8b930c3cabfb0a5`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Raul Strikes started: `lhb-no-outs` matched at 174 s (0.999, frame 108), `up-to-bat` at 189 s (0.997, frame 116) and `nemesis-one-out` at 196 s (0.999, frame 120). BACK was sent at 201 s, and `resume-offline` matched on 122 (0.992) and was confirmed on 123 (0.995). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
