@@ -221,3 +221,19 @@ Session `1365bf02f8084e7faa01668fb6ab6fbb`, E17 build, 2880×1800. Overnight, wi
 ## E41 · 25 December 2026 UTC
 
 Session `e3af7d5410494e33afdbf728cad03243`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass, the second with a right-handed first batter.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Joeffrey Rockman started: `rhb-no-outs` matched at 174 s (1.0, frame 107), `up-to-bat` at 194 s (0.991, frame 118) and `nemesis-one-out` at 201 s (1.0, frame 122). BACK was sent at 207 s, and `resume-offline` matched on 124 (0.992) and was confirmed on 125 (0.995). Visual review by Claude: Yatter batting right-handed with the HUD on the right, the Sports card, then one out and two pause frames showing OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E42 · 25 December 2026 UTC
+
+Session `8cca3c1aab0849409b0ef6b84e3e741a`, E17 build, 2880×1800. Overnight, with the operator asleep. Every menu input went through without recovery. Joeffrey Rockman started. The first-batter wait timed out at 193 s, with the best score `rhb-no-outs` 0.808. Diagnosis by Claude from the frames:
+- The full right-handed HUD was visible on only one frame, 106, earlier than in E41.
+- On that frame every region scored error 0.000 except the batter's POW/CON/SPD labels (0.119). The Outside Pitch trait banner was sliding across them.
+- From frame 107 the pitches had begun and the HUD was hidden. Yatter took strike 1 and strike 2 (frames 110 and 112) and was out by frame 118, where Sports bats with the left-handed HUD.
+
+The route stopped correctly. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+**C02 fix (templates only, no code change).** The POW/CON/SPD region was removed from `rhb-no-outs` and `lhb-no-outs` in both the 16:9 and 16:10 sets, which now have six HUD regions plus the zero-out lights. The previous versions are kept as `*.with-pow.retired`. Offline recheck across every session with 93 or more frames:
+- E42 frame 106 now matches `rhb-no-outs` at 1.0.
+- All earlier HUD matches are kept.
+- One-out frames still go to `nemesis-one-out`, with no new false matches.
+
+Residual risk: when the pitcher starts quickly, the HUD may be visible on only one captured frame. If a run misses that frame, the right response is a shorter capture interval in the bridge, not a looser template.
