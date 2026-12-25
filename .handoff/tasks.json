@@ -1,4 +1,77 @@
 {
-  "next_id": 1,
-  "tasks": []
+  "next_id": 4,
+  "tasks": [
+    {
+      "id": "T1",
+      "objective": "Offline prep for the independent keyboard replay: unit tests, compatibility byte-stability check with SMB4 closed, bridge doctor; report blockers. No live session.",
+      "priority": 1,
+      "depends_on": [],
+      "capability": "routine",
+      "files": [],
+      "acceptance": [
+        "All offline checks run and recorded"
+      ],
+      "tests": [],
+      "notes": "",
+      "status": "pending",
+      "assigned_provider": null,
+      "checkpoint": null,
+      "sessions": {},
+      "attempts": 0,
+      "failures": [],
+      "do_not_repeat": [],
+      "created_at": "2026-12-24T22:21:05-0500",
+      "updated_at": "2026-12-24T22:21:05-0500"
+    },
+    {
+      "id": "T2",
+      "objective": "Live: monitor the operator-started smoke replay per docs/HANDOFF.md steps 2-5 and review it with bridge_report and smoke_review, holding the game lock.",
+      "priority": 1,
+      "depends_on": [
+        "T1"
+      ],
+      "capability": "research",
+      "files": [],
+      "acceptance": [
+        "Every docs/HANDOFF.md step 4 criterion checked",
+        "Evidence preserved"
+      ],
+      "tests": [],
+      "notes": "",
+      "status": "pending",
+      "assigned_provider": null,
+      "checkpoint": null,
+      "sessions": {},
+      "attempts": 0,
+      "failures": [],
+      "do_not_repeat": [],
+      "created_at": "2026-12-24T22:21:05-0500",
+      "updated_at": "2026-12-24T22:28:03-0500",
+      "needs_terminal": "host-smoke"
+    },
+    {
+      "id": "T3",
+      "objective": "Update H17, the experiment ledger and the acceptance report from the replay review; keep visual rulings separate from telemetry.",
+      "priority": 2,
+      "depends_on": [
+        "T2"
+      ],
+      "capability": "development",
+      "files": [],
+      "acceptance": [
+        "Docs updated and committed via scripts/milestone"
+      ],
+      "tests": [],
+      "notes": "",
+      "status": "pending",
+      "assigned_provider": null,
+      "checkpoint": null,
+      "sessions": {},
+      "attempts": 0,
+      "failures": [],
+      "do_not_repeat": [],
+      "created_at": "2026-12-24T22:21:05-0500",
+      "updated_at": "2026-12-24T22:21:05-0500"
+    }
+  ]
 }

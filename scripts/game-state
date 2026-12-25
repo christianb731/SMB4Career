@@ -3,9 +3,11 @@
 
 Reads artifacts/private/bridge/current.json and the active session's actions.jsonl.
 Never contacts the bridge, sends input or prints the nonce, so it is safe to run while
-an automatic route is in progress. Exit 0 always; the JSON says what is known.
+an automatic route is in progress. Exit 0, or with --ready exit 0 only when an authorized
+host is active and heartbeating (used by `handoff terminal host` to know the operator is done).
 """
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -39,7 +41,7 @@ def main():
     except (OSError, json.JSONDecodeError) as exc:
         out["error"] = f"current.json unreadable: {type(exc).__name__}"
         print(json.dumps(out, separators=(",", ":")))
-        return 0
+        return 1 if "--ready" in sys.argv else 0
     session = str(cur.get("session", ""))
     age = time.monotonic() - float(cur.get("updated", 0))
     sdir = BRIDGE / session
@@ -53,6 +55,8 @@ def main():
         "last_action": last_action(session),
     })
     print(json.dumps(out, separators=(",", ":")))
+    if "--ready" in sys.argv:
+        return 0 if out["host_responding"] else 1
     return 0
 
 

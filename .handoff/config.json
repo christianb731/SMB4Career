@@ -7,23 +7,66 @@
     "docs/AUTOMATION.md",
     "README.md"
   ],
-  "git": {"auto_push": true, "remote": "origin"},
-  "hooks": {"pre_handoff": ["scripts/game-state"]},
-  "resources": {"game": {"on_park": ["scripts/game-state"]}},
+  "git": {
+    "auto_push": true,
+    "remote": "origin"
+  },
+  "hooks": {
+    "pre_handoff": [
+      "scripts/game-state"
+    ]
+  },
+  "resources": {
+    "game": {
+      "on_park": [
+        "scripts/game-state"
+      ]
+    }
+  },
   "providers": {
     "codex": {
       "models": {
-        "research": {"model": "gpt-6.3-astra", "effort": "high"},
-        "development": {"model": "gpt-6.2-sol", "effort": "medium"},
-        "routine": {"model": "gpt-6-luna", "effort": "medium"}
+        "research": {
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
+        "development": {
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        },
+        "routine": {
+          "model": "gpt-6-luna",
+          "effort": "medium"
+        }
       }
     },
     "claude": {
       "models": {
-        "research": {"model": "opus", "effort": "high"},
-        "development": {"model": "sonnet", "effort": "medium"},
-        "routine": {"model": "haiku", "effort": "medium"}
+        "research": {
+          "model": "opus",
+          "effort": "high"
+        },
+        "development": {
+          "model": "sonnet",
+          "effort": "medium"
+        },
+        "routine": {
+          "model": "haiku",
+          "effort": "medium"
+        }
       }
+    }
+  },
+  "terminals": {
+    "host-smoke": {
+      "command": "echo 'Before answering: Steam in Offline Mode, SMB4 closed, clean launch options, no other tester, heavy apps closed. Emergency stop: Ctrl+C here or python3 -m src.bridge stop.'; echo; python3 -m src.bridge host --launch --smoke",
+      "ready": "scripts/game-state --ready",
+      "timeout_minutes": 20
+    },
+    "host": {
+      "command": "echo 'Before answering: Steam in Offline Mode, SMB4 closed, clean launch options, no other tester, heavy apps closed. Emergency stop: Ctrl+C here or python3 -m src.bridge stop.'; echo; python3 -m src.bridge host --launch",
+      "ready": "scripts/game-state --ready",
+      "timeout_minutes": 20
     }
   }
 }
