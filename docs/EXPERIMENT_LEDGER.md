@@ -70,3 +70,9 @@ The live discovery used 112 screenshots and 72 visual snapshots. The offline rev
 ## E17 · 25 December 2026 UTC
 
 Session `97114a3ddc864a22ac78ee6a8706492b` exercised the dedicated desktop auto-smoke command. The guarded host launched without terminal input. The READY wait timed out before any gameplay key dispatch. Frame 42 showed READY at 2880×1800 and offline inspection reported aspect_mismatch against the 2560×1440 templates. The game closed normally and the backup hashes matched. Both reports generated. H17 remains inconclusive. Verify the calibrated display layout before another run. No ownership evidence.
+
+## E18 · 25 December 2026 UTC
+
+Session `8510dd87f83f4c24a57df2c78f7396a5`, E17 build, 2880×1800. H17 incomplete. The new 16:10 profile reached PLAY. The automatic prompt change timed out during calibration. A later selection check refused dispatch when character art appeared behind an arrow. Narrowing the regions to team, assignment and OFFLINE indicators allowed agent-directed navigation. Random → Right showed Swagger Center instead of Sakura Hills. After exploratory stadium navigation the match used Swagger Center, Day/Fair, Nemesis at Moose, three innings and DH. Exclude this fixture from Sakura acceptance.
+
+Private evidence includes Yatter (147), OUT #1 (159), Sports (161), one out (165–166), Taters with two outs (170) and a late pause (172–173). Offline checks rejected the one-out label on 148, 150, 154, 170 and 171. Two reports generated. Normal close verified and save hashes matched. No native PA coverage or control evidence. Requested 120 ms directional commands spanned 728–822 ms including verification and release. Test paired arrows to limit repeat exposure. The measured interval includes overhead and does not establish actual key dwell.

@@ -83,16 +83,24 @@ class Vision:
     def __init__(self, folder: Path):
         self.folder = folder
 
+    def profile(self, aspect):
+        if self.folder.is_symlink():
+            raise ValueError("Invalid template directory")
+        if abs(aspect / 1.6 - 1) <= 0.01:
+            return self.folder / "16x10"
+        return self.folder
+
     def learn(self, png: Path, state: str, regions: list, label: str) -> Path:
         _validate(state, label)
         aspect, pixels = _frame(png)
         samples = _samples(pixels, regions)
         record = dict(version=1, state=state, aspect=aspect, regions=regions,
                       samples=[sample.hex() for sample in samples])
-        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-        if self.folder.is_symlink():
+        folder = self.profile(aspect)
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if folder.is_symlink():
             raise ValueError("Invalid template directory")
-        path = self.folder / (label + ".json")
+        path = folder / (label + ".json")
         with path.open("x", encoding="ascii") as stream:
             json.dump(record, stream)
         return path
@@ -104,10 +112,15 @@ class Vision:
                 return dict(result, reason="invalid_folder")
             if not self.folder.exists():
                 return dict(result, reason="no_templates")
-            paths = sorted(p for p in self.folder.iterdir() if p.suffix == ".json")
+            aspect, pixels = _frame(png)
+            folder = self.profile(aspect)
+            if folder.is_symlink():
+                return dict(result, reason="invalid_folder")
+            if not folder.exists():
+                return dict(result, reason="aspect_mismatch")
+            paths = sorted(p for p in folder.iterdir() if p.suffix == ".json")
             if not paths:
                 return dict(result, reason="no_templates")
-            aspect, pixels = _frame(png)
             best = {}
             for path in paths:
                 if path.is_symlink() or not path.is_file() or path.stat().st_size > 2_100_000:

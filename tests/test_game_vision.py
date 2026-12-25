@@ -74,3 +74,14 @@ class VisionTest(unittest.TestCase):
         self.assertEqual(self.vision.classify(path)["state"], "unknown")
         path.write_text("{}")
         self.assertEqual(self.vision.classify(self.white)["state"], "unknown")
+
+    def test_separate_sixteen_ten_profile(self):
+        wide = self.fixture("wide", "white")
+        tall = self.root / "tall.png"
+        subprocess.run(["magick", "-size", "16x10", "xc:black", str(tall)], check=True)
+        self.vision.learn(wide, "title", self.left, "ready")
+        self.assertEqual(self.vision.classify(tall)["state"], "unknown")
+        self.vision.learn(tall, "title", self.left, "ready")
+        for png in (wide, tall):
+            self.assertEqual(self.vision.classify(png)["template"], "ready")
+            self.assertEqual(self.vision.classify(png)["state"], "title")
