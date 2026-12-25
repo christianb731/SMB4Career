@@ -1,0 +1,29 @@
+{
+  "context_docs": [
+    "docs/HANDOFF.md",
+    "docs/NEXT_STEPS.md",
+    "docs/HYPOTHESES.md",
+    "docs/EXPERIMENT_LEDGER.md",
+    "docs/AUTOMATION.md",
+    "README.md"
+  ],
+  "git": {"auto_push": true, "remote": "origin"},
+  "hooks": {"pre_handoff": ["scripts/game-state"]},
+  "resources": {"game": {"on_park": ["scripts/game-state"]}},
+  "providers": {
+    "codex": {
+      "models": {
+        "research": {"model": "gpt-6.3-astra", "effort": "high"},
+        "development": {"model": "gpt-6.2-sol", "effort": "medium"},
+        "routine": {"model": "gpt-6-luna", "effort": "medium"}
+      }
+    },
+    "claude": {
+      "models": {
+        "research": {"model": "opus", "effort": "high"},
+        "development": {"model": "sonnet", "effort": "medium"},
+        "routine": {"model": "haiku", "effort": "medium"}
+      }
+    }
+  }
+}
