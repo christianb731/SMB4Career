@@ -26,6 +26,6 @@ The Codex role files in `agents/*.toml` have Claude Code twins in `.claude/agent
 - Instructions such as "tell Codex the host is ready" mean the active agent, whichever provider it is.
 - `scripts/milestone` pushes directly. Claude Code normally has network access, so a failed push is a real failure: report the hash and error as AGENTS.md says.
 
-## Resume work
+## Resume work and prepare Codex to continue
 
-Follow [the checkpoint procedure](docs/CLAUDE_CONTINUITY.md). Read the latest private checkpoint before continuing an authorized task.
+Follow [the checkpoint procedure](docs/CLAUDE_CONTINUITY.md). Read `artifacts/private/continuity/current.md` before continuing an authorized task. As Claude Code, check available usage and context at startup, every five minutes during active work, at milestones and before long operations. Keep the note ready for Codex, including when readings are unavailable. Apply the shared 20% preparation and 10% stop thresholds and respond immediately to limit warnings. Verify the saved note before stopping.
