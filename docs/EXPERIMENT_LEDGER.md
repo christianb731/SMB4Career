@@ -185,3 +185,7 @@ Offline checks across all 16:9 and 16:10 sessions:
 - `up-to-bat` matches both Up to Bat sequences in every session at about 0.99, including E18 (Sports, Taters) and E16 when taught on E15. It matches no other frame.
 
 A first card attempt that included the header, the labels and the PRESSURE box failed held-out frames (errors up to 0.18), because those panels are see-through. Key frames of E15, E16 and E29–E32 still classify through to one out and pause. 128 unit tests pass. Not yet tested live.
+
+## E33 · 25 December 2026 UTC
+
+Session `03a694364faf4577936171d727572a29`, E17 build, 2880×1800. First live test of the C01 handedness templates. Operator hands off. Every menu input went through without recovery. Raul Strikes started. `lhb-no-outs` matched Yatter at 174 s (0.999, frame 111) and `up-to-bat` matched the Sports card at 197 s (0.988, frame 124), so both generic templates have now matched live. The `nemesis-one-out` wait timed out at 219 s. Frame 136 shows a walk: a Good Eye badge, the pitcher card reading 0.0 IP and BB, a runner on first, the infield at double-play depth and 0 outs. The route stopped correctly. On these frames `lhb-no-outs` scored 0.827 because the SUBSTITUTE and STRATEGIZE buttons were hidden. Close, exit and finish verified. Saves matched the backup. Both reports generated. Not a pass, and no fault.
