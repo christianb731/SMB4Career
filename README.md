@@ -39,6 +39,6 @@ Keep the terminal open until game exit. No typing during play. Use an independen
 - [Player identity](docs/PLAYER_TRACKING.md), [ownership](docs/CONTROL_OWNERSHIP.md), [transition gates](docs/CONTROL_TRANSITIONS.md) and [ranked questions](docs/RESEARCH_QUESTIONS.md).
 - [Hypotheses](docs/HYPOTHESES.md) and [experiments and failures](docs/EXPERIMENT_LEDGER.md).
 
-[AGENTS.md](AGENTS.md#model-strategy) assigns the five worker roles and the Astra orchestrator. Codex CLI 0.180.0 supports subagents here. The managed .codex directory is read-only, so [custom agent definitions](https://developers.openai.com/codex/subagents/) are staged as TOML under agents/ for a writable project’s .codex/agents/. In this workspace dispatch workers explicitly with the corresponding model and effort.
+[AGENTS.md](AGENTS.md#model-strategy) assigns the five worker roles and the Astra orchestrator. Codex CLI 0.180.0 supports subagents here. The managed .codex directory is read-only, so [custom agent definitions](https://developers.openai.com/codex/subagents/) are staged as TOML under agents/ for a writable project’s .codex/agents/. In this workspace dispatch workers explicitly with the corresponding model and effort. Claude Code uses the matching definitions in .claude/agents/; [CLAUDE.md](CLAUDE.md) maps each role to its Claude model.
 
 This workspace started without a usable Git repository. Keep the ignore rules when moving it. Never publish artifacts/, vendor/, local configuration, saves, screenshots or game data.
