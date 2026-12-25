@@ -28,5 +28,30 @@
       "Bash(python3 -m src.bridge run*)",
       "Bash(python3 -m src.preflight restore*)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.questions[0].question // \"Claude has a question for you\"' | head -c 200 | { read -r q; notify-send -a 'Claude Code' -u critical -i dialog-question 'Claude is asking you something' \"$q\"; } 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.message // \"Claude needs your attention\"' | head -c 200 | { read -r m; notify-send -a 'Claude Code' -u critical -i dialog-information 'Claude needs you' \"$m\"; } 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }

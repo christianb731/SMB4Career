@@ -28,8 +28,9 @@ MESSAGES = dict(
            "keyboard until you get the 'done' notification."),
     idle=("SMB4 automatic steps finished", "Claude is reviewing the result. The game stays open "
           "for review. Please keep hands off."),
-    quiet=("SMB4: Claude may have lost connection", "Nothing has touched the game for {minutes} "
-           "minutes. To stop safely, run: python3 -m src.bridge stop"),
+    quiet=("SMB4: is Claude still there?", "Claude hasn't used the game for {minutes} minutes. "
+           "This is not a time limit; Claude may be waiting for your answer. If Claude has "
+           "stopped responding in your terminal, stop safely with: python3 -m src.bridge stop"),
     done=("SMB4 test: Claude is done with the game", "The game is released. You can use the "
           "computer again."),
     refused=("SMB4 test did not start", "{reason}"),

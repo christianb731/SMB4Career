@@ -38,9 +38,11 @@ A supervisor process owns the bridge and sends desktop notifications with `notif
 | --- | --- | --- |
 | SMB4 test starting | Before launch | Keep off the mouse and keyboard. E23 showed that moving the mouse switches the menus to mouse mode and stops the route. |
 | Automatic steps finished | The route stopped, by passing or failing; the game stays open for review | Keep hands off while the agent reviews. |
-| Claude may have lost connection | No bridge activity for 10 minutes after the route stopped; repeats every 10 minutes | Run `python3 -m src.bridge stop` from the project root if the agent is gone. |
+| Is Claude still there? | No bridge activity for 10 minutes after the route stopped; repeats every 10 minutes. This is an alert, not a time limit. The game stays open for as long as the agent needs, up to the guard's own 90-minute limit. | Check the terminal. Claude may be waiting for an answer. If the agent is gone, run `python3 -m src.bridge stop` from the project root. |
 | Claude is done with the game | The bridge host exited after finish, stop or a failure | The computer is free. |
 | SMB4 test did not start | The guards refused before any session started | Read the reason. Nothing was launched. |
+
+Answering the agent in a terminal takes focus away from the game, and close then refuses with `SMB4 lost foreground or X input focus` (E24). Use `python3 -m src.bridge activate` on the verified game window, then close. Project hooks in `.claude/settings.json` also send a desktop popup whenever Claude Code asks a question or needs permission.
 
 E20 and E21 were started from an agent's own command context and both ended in an interrupt signal whose sender is unknown. Detaching removes one candidate source: the agent's shell. Treat that as untested until a detached run either completes or fails some other way.
 
