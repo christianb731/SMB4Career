@@ -140,3 +140,18 @@ Afterwards, `resume-offline` was taught again on E27 frame 133 (Sakura Hills) wi
 ## E28 · 25 December 2026 UTC
 
 Session `fd18b4220e8040088ea4e6995477104f`, E17 build, 2880×1800. Seventh detached run, with the operator hands off. Every menu input went through without recovery and loading matched at 127 s. The Yatter wait timed out at 190 s. Joeffrey Rockman started, so Yatter batted with the HUD on the right, which is the `yatter-left` layout. The HUD was captured three times (frames 109, 114, 118), but `yatter-left` scored only 0.93. Region errors: name strip 0.073, scoreboard names 0.028 and 0.022, HUD buttons 0.0. `yatter-left` had been taught at Swagger Center in E18, and its name strip and team names sit on see-through panels. This is the same stadium dependence as the one-out (E25) and pause (E27) templates. Graceful close, process exit and finish verified. Saves matched the backup. Both reports generated. H17 incomplete. `yatter-left` was taught again on E28 frame 109 (Sakura Hills) with the same regions. It matches 109, 114 and 118 (0.998–1.0) and gives no false positives in any 16:10 session. E18 Swagger frames no longer match, which is acceptable for the fixed fixture. The E18 file is kept with a `.retired` suffix. Every route template after loading is now taught at Sakura or reads opaque panels only (`jock-up-next`).
+
+## E29 · 25 December 2026 UTC
+
+Session `9b2630d9afc04fc4802ee3522f639eaf`, E17 build, 2880×1800. **First unattended pass of the keyboard smoke route.** Started by Claude Code with `python3 -m src.agent_smoke start`, with the operator hands off. No agent bridge command was sent until the route had finished.
+- **Action log:** 22 requests and 22 results, with no errors, no missed expectations and no recovery (no parent actions). 14 inputs were sent and all recorded release: 13 menu inputs, including the permitted second Right at Apple Field, plus BACK.
+- **Route:** `yatter-right` matched at 170 s (0.998, frame 107; Rhiannon Cannon starting), `jock-up-next` at 189 s (1.0, frame 118) and `nemesis-one-out` at 196 s (1.0, frame 122). BACK was sent at 201 s. `resume-offline` matched the next frame (0.998, frame 124) and the confirmation (0.993, frame 125).
+
+Visual review by Claude:
+- **Menus and fixture:** OFFLINE on the menus (59). Sakura Hills, Day/Fair, 3 innings and DH on (73). The lineup confirmation (77). Nemesis at Moose loading in a 3-inning Exhibition (79).
+- **At-bats:** Yatter batting (107). The Up to Bat card for Jock Sports (118). Frame 122 shows Sports batting, top of the 1st, 0–0 count, one out, with the pitcher card reading 0.1 IP and K. So Yatter's at-bat ended in a strikeout.
+- **Pause:** two separate pause frames (124, 125), both showing RESUME highlighted, a 0-1 count, 1 OUT and OFFLINE.
+
+Smoke review: no stages missing and the pause identified (123 → 124 → 125). There's no input failure and no online block. The only capture gap is the usual pre-launch numbering, frames 0–25. Graceful close from pause, process exit and finish verified. Saves matched the backup. The host OOM counter was unchanged at 2, and the lowest MemAvailable was about 3.5 GB.
+
+Scope: this shows one unattended pass of the fixed offline smoke fixture. It does not show repeatability, native PA telemetry, a swing, a control transfer or a safe transition boundary. The 16:10 batting, one-out and pause templates were taught on E22, E25, E27 and E28 frames, so this run is their first combined unattended test.

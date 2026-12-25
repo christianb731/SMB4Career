@@ -22,6 +22,20 @@ The generic batch metadata lists the planned Moose at Sirloins baseline, Motor Y
 
 The host logged 106 actions including status, wait, capture and experiment records. One action was blocked before dispatch. All 13 sent keyboard actions recorded release. No individual game receipt callback exists. Ordered screen changes support visible response. The evidence includes 72 visual snapshots and 188 host health samples, with no increase in the host OOM counter. There are no native PA identifiers, GUIDs or native PA completion events. The generic coverage report remains incomplete. An independent review in reviewed_observations.jsonl and reviewed_events.jsonl uses local ordinal PA labels. It records two starts, one completed appearance and one pause without changing the original logs. The strikeout and next batter are visual findings independently reviewed by Terra and the orchestrator.
 
+## E29 · First unattended pass · 25 December 2026
+
+**The single-command keyboard route reached a verified pause after the first out, with no agent or operator intervention.** Session `9b2630d9afc04fc4802ee3522f639eaf`, build 17068112, same SHA-256 as E15. 2880×1800 (16:10 templates), KDE, Steam logged off and SMB4 showing OFFLINE. Started with `python3 -m src.agent_smoke start`, which runs `src.bridge auto-smoke` detached from the agent.
+
+| Stage | Frames | Observed result |
+| --- | --- | --- |
+| Menus | 55–79 | Pad-prompt main menu, then OFFLINE Exhibition, away assignment, Nemesis at Moose, Apple Field → Sakura Hills Day/Fair, three innings, DH on, lineup confirmation and loading. All 13 menu inputs were sent and released. |
+| First PA | 107–118 | Yatter batting against Rhiannon Cannon (`yatter-right`). He struck out: the pitcher card later reads 0.1 IP and K. Next came the Up to Bat card for Jock Sports. |
+| One out | 122 | Top of the 1st, 0–0 count, one out on the scoreboard (`nemesis-one-out`, 1.0). |
+| Pause | 123–125 | BACK sent and released. The pause menu appeared on 124 and was confirmed on 125: RESUME, 0-1, 1 OUT, OFFLINE. |
+| Cleanup | after 125 | Graceful close, process exit and finish verified. Saves matched the backup. |
+
+Limits: this is one pass, not proof of repeatability. The run made no swings, used no virtual pad, read no native PA identifiers and transferred no control. The templates were taught on E22–E28 frames. E26 (a walk) shows the no-swing fixture can stop correctly without reaching one out. Keep player-lock work on hold until repeatability and the research gates in AGENTS.md are met.
+
 ## Reproduce and review
 
 Follow [the guarded procedure](AUTOMATION.md). Reprocess an existing session without opening the game.
