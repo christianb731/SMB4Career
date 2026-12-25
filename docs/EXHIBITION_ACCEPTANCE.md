@@ -34,7 +34,7 @@ The host logged 106 actions including status, wait, capture and experiment recor
 | Pause | 123–125 | BACK sent and released. The pause menu appeared on 124 and was confirmed on 125: RESUME, 0-1, 1 OUT, OFFLINE. |
 | Cleanup | after 125 | Graceful close, process exit and finish verified. Saves matched the backup. |
 
-Limits: this is one pass, not proof of repeatability. The run made no swings, used no virtual pad, read no native PA identifiers and transferred no control. The templates were taught on E22–E28 frames. E26 (a walk) shows the no-swing fixture can stop correctly without reaching one out. Keep player-lock work on hold until repeatability and the research gates in AGENTS.md are met.
+Repeatability: E30, E31 and E32 also passed unattended, so E29–E32 are four consecutive passes. All four used the `yatter-right` layout. Limits: no live pass yet with the `yatter-left` (Rockman) layout. The run made no swings, used no virtual pad, read no native PA identifiers and transferred no control. The templates were taught on E22–E28 frames. E26 (a walk) shows the no-swing fixture can stop correctly without reaching one out. Keep player-lock work on hold until repeatability and the research gates in AGENTS.md are met.
 
 ## Reproduce and review
 
