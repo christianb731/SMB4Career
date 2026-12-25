@@ -265,3 +265,16 @@ Session `4440f5f693fb4cc6bfe98f42f668279b`, E17 build, 2880×1800. Overnight, wi
 ## E49 · 25 December 2026 UTC
 
 Session `ed34971a46094bf8a8b930c3cabfb0a5`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Raul Strikes started: `lhb-no-outs` matched at 174 s (0.999, frame 108), `up-to-bat` at 189 s (0.997, frame 116) and `nemesis-one-out` at 196 s (0.999, frame 120). BACK was sent at 201 s, and `resume-offline` matched on 122 (0.992) and was confirmed on 123 (0.995). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+## E50 · 25 December 2026 UTC
+
+Session `a1cf6e7ff936454184c3fa0a77427eab`, E17 build, 2880×1800. Overnight, with the operator asleep. **Unattended pass.** 22 route requests and results, with no errors, no missed expectations and no recovery. 14 inputs were sent and all released. Raul Strikes started: `lhb-no-outs` matched at 174 s (0.999, frame 107), `up-to-bat` at 192 s (0.985, frame 117) and `nemesis-one-out` at 199 s (1.0, frame 121). BACK was sent at 204 s, and `resume-offline` matched on 123 (0.995) and was confirmed on 124 (0.996). Visual review by Claude: Yatter struck out (0.1 IP and K), the Sports card followed, one out, and two pause frames show OFFLINE. Smoke review: nothing missing and the pause identified. Close, exit and finish verified. Saves matched the backup and the OOM counter was unchanged.
+
+### Handedness-template batch summary (E33–E50)
+
+There were 18 unattended runs with the C01/C02 layout templates:
+- **13 passes**: E35–E41, E44–E47, E49 and E50. Four of them had a right-handed first batter: E36, E41, E46 and, through `rhb-no-outs`, E34 before its walk.
+- **4 walks**, each stopped correctly at the one-out wait: E33, E34, E43 and E48.
+- **1 template miss**, E42. The trait banner hid one region on the only full-HUD frame. C02 fixed it, and the same banner case then passed live in E45 (left-handed) and E46 (right-handed).
+
+All 18 runs had no input failures, no recovery, no ONLINE indicator, saves matching the backup and an unchanged OOM counter. Every passing run's log, sheet and smoke review agree.
